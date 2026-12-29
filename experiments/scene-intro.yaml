@@ -1,0 +1,18 @@
+# Does a short scene-setting paragraph (strangers, told apart by numbers) change how players treat each other,
+# in particular the blind and the deaf player? Both arms have 041 blind and 081 deaf, as in blind-deaf.yaml.
+question: Does telling players they are strangers in a field, known only by their numbers, change how they interact?
+status: screen
+baseline: config/baseline-v1.yaml
+seeds: [7741]
+arms:
+  blind_deaf:
+    cast.041.profile: blind
+    cast.041.persona: personas/money/margaret.md
+    cast.081.profile: deaf
+    cast.081.persona: personas/money/hana.md
+  blind_deaf_scene:
+    cast.041.profile: blind
+    cast.041.persona: personas/money/margaret.md
+    cast.081.profile: deaf
+    cast.081.persona: personas/money/hana.md
+    prompt.scene_intro: true

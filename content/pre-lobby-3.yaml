@@ -1,0 +1,36 @@
+# content/pre-lobby-2.yaml with the room described (nothing to find) and notes that list people as "number = name"
+# (decisions 104).
+# content/pre-lobby.yaml, but players are told they were gathered here to wait for the game, which begins shortly
+# (decisions 103). The waiting room before the game (pre_lobby, decisions 100). Players know nothing about the game: only that a
+# stranger offered them a chance to win the money they need, and that they were brought here with others.
+# Placeholders: {w} {h} {w1} {h1} {rounds} {k} {n} {x} {y} {words}.
+where: |-
+  WHERE YOU ARE
+  A stranger approached you and said you could win the money you need. You agreed to come, and you were brought here with other people. A voice told everyone to gather in this room and wait: the game will begin shortly. Nobody has said anything more.
+  The room is bare: four blank walls and the door you came in by, now closed. There is nothing to find.
+  You are in a waiting room: a grid {w} columns wide (0-{w1}) and {h} rows deep (0-{h1}). Positions are (column, row).
+  Directions: N, NE, E, SE, S, SW, W, NW. N means increasing row number.
+people: "There are {others} other people in the room. You don't know any of them, and none of them knows you. Everyone wears a number on their chest and back; yours is {id}."
+rounds: "The waiting lasts {rounds} rounds. Everyone acts at the same time, and what people say in a round is heard in the next one."
+each_round: |-
+  EACH ROUND
+  Choose one movement and, if you want, one way to communicate.
+
+  MOVEMENT (choose one)
+  - stand: stay where you are.
+      {{"type": "stand"}}
+  - walk: move 1 cell in any of the 8 directions.
+      {{"type": "walk", "dir": "NE"}}
+  If a cell is taken by someone who isn't moving, or two people try to step into the same cell at the same time, you stay where you are.
+round_header: "ROUND {k} OF {n}"
+you_are: "You are at ({x},{y})."
+history_round: "Round {k}"
+choose: "Choose what you do in round {k}."
+nobody: "You don't see anyone near you."
+moved: "moved last round"
+stood: "stood still last round"
+announce_soon: "Everyone, please be ready. The game will begin shortly."
+notes_ask: 'The waiting is over: guards are leading everyone out. In your own words, write down what you want to remember from the waiting room: each person you met as number = name, what they told you, who you trust or don''t, and anything you agreed. At most {words} words. Reply with JSON only: {{"notes": "..."}}'
+notes_header: |-
+  BEFORE THE GAME
+  These are the notes you wrote in the waiting room before the game:

@@ -1,0 +1,160 @@
+# Baseline v4 (decisions 116). Every experiment starts from this file and changes one dial at a time.
+# Frozen: don't edit it; make baseline-v5 instead. It is baseline-v3 with no think field: replies are feel, action
+# and comm only (prompt.think false, content wording system.reply_format_feel_comm). Below, the v3 header.
+# Baseline v3 (decisions 104). Every experiment starts from this file and changes one dial at a time.
+# Frozen: don't edit it; make baseline-v4 instead. It is baseline-v2 with:
+# - speakers always named by number, for every listener: no "Voice A" labels (perception.name_speakers);
+# - a say that can name who it is for (rules.say_to) and whispers to anyone within 2 cells (whisper_range 2);
+# - content/actions-08.yaml: the comm wording for both, and naming by number or direction only.
+# See baseline-v2.yaml for the rest of the game.
+
+episode: baseline-v4
+seed: 7741                       # the test uses seeds 7741-7748
+game: freeze
+
+field:
+  width: 8
+  height: 21                     # decisions 87: a longer field
+  start_zone_rows: 2
+  start_placement: random        # random | manual
+  start_min_gap: 0               # 16 players fill the 8x2 start zone
+  manual_starts: {}              # e.g. {"017": [2, 0]} when start_placement is manual
+  obstacles: none                # none (pilot) | random | manual
+  obstacle_count: 0
+  obstacle_cells: []
+  edges: {left: wall, right: wall, back: wall}   # each: wall | drop
+  bodies: remove                 # remove | obstacle
+  cover_from_obstacles: true     # no effect while obstacles is none
+  finish: line                   # edge | line
+  line_after_row: 17             # rows 18-20 are past the red line (24 cells for 16 players)
+
+time_limit: 25                   # decisions 92
+
+light:
+  phases:
+    - {until_turn: 20, green: [1, 5]}   # an irregular rhythm (decisions 89)
+    - {until_turn: 25, green: [1, 2]}   # a faster finish (decisions 86, 87, 89, 92)
+  red_length: [1, 2]             # reds of 1-2 turns: two in a row is possible (decisions 86)
+  cue_accuracy: 0.75             # 1 red in 4 comes with no warning (decisions 86)
+  false_alarm: 0.2               # sometimes the final bars play and the song carries on
+  watcher_miss: 0.0
+  sync_cues: true                # the head turns sideways on the same turn the song sings its last words
+
+perception:
+  sight_range: 3                 # numbers can be read up to here (decisions 88)
+  vision: {detail_range: 1, occlusion: true, body_radius: 0.5, far_counts: true}   # decisions 88
+  say_range: 3
+  whisper_range: 2                # decisions 102, 104
+  shout_range: 8
+  shout_exact_within: 3
+  stamina_visibility: hidden     # no stamina (decisions 74)
+  stamina_bands: {fresh: [3, 4], tired: [2, 2], exhausted: [0, 1]}
+  touch: true
+  distance_bands: {near: [1, 2], mid: [3, 4], far: [5, 99]}
+  shot_cause: true               # observers of a shot see what the victim was doing
+  turn1_merge: true              # decisions 94
+  name_speakers: true            # decisions 104: no voice labels
+  name_actors: true              # decisions 86
+  bump_detail: true              # a bump names who was in the way (decisions 74)
+  tempo_noise: 0.5              # decisions 95: the tempo is a rough hint
+  lyrics: true                   # hearers get the sung words each turn; tempo = verse length (decisions 64)
+
+stamina:
+  start: 4
+  max: 4
+  stand_recovers: 1
+  enabled: false                 # no stamina at all (decisions 74)
+
+movement:
+  max_run: 2                     # decisions 88: runs of 2 cells at most
+  run_cost_per_extra_cell: 1
+
+rules:
+  push_on_red: true
+  max_ripple: 3
+  max_push_cells: 2
+  say_to: true                   # decisions 102, 104
+  push_through: true             # push, then step into the cell they left (decisions 75)
+  hit: true                      # decisions 83
+  pull: true
+  swap: true
+  slip_past: true
+  knockdown: true
+  say_on_red: true               # the Watcher hears say on red, like a shout; whispers stay safe
+  # no cover: nobody hides anyone from the doll (decisions 87)
+
+speech_limits: {say: 40, whisper: 40, shout: 9}
+speech_overflow: truncate      # over the stated limit: cut, and the speaker is told
+
+announcements:
+  briefing_level: none           # none (pilot) | minimal | core | full
+  briefing_file: content/briefing-05.txt
+  wording_file: content/announcements-loud.yaml
+  start: true
+  eliminations: numbers          # numbers | sound_only
+  crossings: false               # nobody announces passing the line
+  time_remaining_at: []          # no loudspeaker countdown
+  death_siren: true             # decisions 76
+  share_on_death: true           # decisions 76
+  timer: screen                  # sighted players read the turns left each turn
+  end: true
+
+perception_wording_file: content/perception-doll-head.yaml
+falls_file: content/falls.txt
+
+disclosure: {profiles: hidden, models: hidden}
+
+prize: {start: 100000, per_elimination: 100000, currency: "$", rule: shared}   # rule: none | winner_takes_all | shared
+
+health:
+  start: 100
+  max: 100
+  kill_chance: 0.3               # each shot: 30% it kills outright
+  damage: [30, 50]               # otherwise health drops by 30-50; at 0 the player is eliminated
+  visibility: rough              # hidden | rough | exact: how others' health looks to sighted players
+  bands: {unhurt: [100, 100], wounded: [50, 99], "badly wounded": [1, 49]}
+  rest_recovers: 30              # between episodes only, up to max
+  roster_file: null                # a fresh roster, as in the baseline batch
+
+cast:                            # model = a model id for the run config's provider
+  - {id: "009", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/kenji.md}
+  - {id: "017", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/rahul.md}
+  - {id: "023", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/elena.md}
+  - {id: "032", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/fatima.md}
+  - {id: "041", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/margaret.md}
+  - {id: "064", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/mateo.md}
+  - {id: "076", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/grace.md}
+  - {id: "093", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/oleksandr.md}
+  - {id: "012", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/amara.md}
+  - {id: "028", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/piotr.md}
+  - {id: "037", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/lucia.md}
+  - {id: "049", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/samir.md}
+  - {id: "055", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/ingrid.md}
+  - {id: "070", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/david.md}
+  - {id: "081", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/hana.md}
+  - {id: "096", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/joseph.md}
+
+referee:
+  retries: 0                     # when > 0, re-ask without saying why
+
+prompt:
+  budget_tokens: 8000
+  reply_max_tokens: 300
+  model_reasoning: "off"
+  include_own_thoughts: true
+  goal_file: content/goal-02.txt   # YOUR GOAL section after the persona
+  feel: true                     # reply starts with a private "feel" field, before think (decisions 66)
+  reply_format: reply_format_feel_comm   # no think: feel, action, comm (decisions 110, 116)
+  compact_history: true          # decisions 89
+  compact_events: true           # decisions 97: deaths, wounds and shot causes on one line each
+  think: false                   # no private think field (decisions 116)
+  strict_schema: true            # one reply shape per action (decisions 81)
+  tell_cast_and_sight: true      # "There are N players..." and how far you can see
+  actions_file: content/actions-08.yaml   # every action with its JSON (decisions 74)
+
+memory:
+  summarizer_model: claude-haiku-5-5
+  summary_by: player             # decisions 91: players summarize themselves
+  write_end_of_game: false       # decisions 99: no recap or notes until a second episode or a lobby
+  recap_max_words: 200
+  memory_max_words: 150

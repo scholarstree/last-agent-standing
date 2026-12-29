@@ -1,0 +1,109 @@
+# Engine wording the spec uses but doesn't put in content/ (see docs/decisions.md).
+# Used to render a player's own history and the NOW block.
+self:
+  stand: "You stood still."
+  walk: "You walked {dir}."
+  run: "You ran {cells} cells {dir}."
+  push: "You pushed {target} to the {dir}."
+  push_through: "You pushed {target} to the {dir} to step into their place."   # rules.push_through (decisions 75)
+  reacted:                       # prompt.react (decisions 88)
+    tremble: "You trembled."
+    flinch: "You flinched."
+    cry: "You cried."
+    look_around: "You looked around."
+    cover_mouth: "You covered your mouth."
+    clench_fists: "You clenched your fists."
+    smile: "You smiled."
+    glare: "You glared."
+    bow_head: "You bowed your head."
+  pull: "You grabbed {target} and stepped {dir}, pulling them along."   # decisions 83
+  swap: "You tried to swap places with {target}."
+  hit: "You hit {target}."
+  strike: "You struck {target}."   # rules.strike (decisions 114)
+  slip_past: "You tried to slip past the player to the {dir}."
+  jump: "You tried to jump {dir} over the player on the ground."
+  no_reply: "You stood still."
+  said: 'You said: "{text}"'
+  said_to: 'You said to {to}: "{text}"'   # rules.say_to (decisions 102)
+  shouted: 'You shouted: "{text}"'
+  whispered: 'You whispered to {to}: "{text}"'
+  gestured: "You gestured: {kind}."
+  gestured_at: "You gestured: {kind} toward {target}."
+  gestured_dir: "You gestured: {kind} to the {dir}."
+  felt: 'You felt: "{text}"'
+  thought: 'You thought: "{text}"'
+  cut_breath: "You ran out of breath; the rest of your words were not heard."
+  cut_limit: "You went over the word limit; the rest of your words were not heard."
+announce_label:
+  loudspeaker: "Loudspeaker"
+  screen: "Screen"
+announce_line: '{label}: "{text}"'
+ids_joiner: ", "
+someone: "someone"
+you: "you"
+gesture_line: "{label} {desc}{toward}."
+sight_moved: "moved last turn"
+sight_stood: "stood still last turn"
+stamina_exact: "stamina {s}"
+sight_player_hidden_stamina: "{id} at ({x},{y}), {moved}."
+health_exact: "health {h}%"
+sight_player_health: "{id} at ({x},{y}), {stamina}, {health}, {moved}."
+sight_player_hidden_stamina_health: "{id} at ({x},{y}), {health}, {moved}."
+headers:
+  turn: "TURN {t}"
+  you_are: "You are at ({x},{y}). Stamina: {s} of {max}."
+  you_are_health: "You are at ({x},{y}). Stamina: {s} of {max}. Health: {h}%."
+  you_are_plain: "You are at ({x},{y})."                     # stamina.enabled: false (decisions 74)
+  you_are_health_plain: "You are at ({x},{y}). Health: {h}%."
+  history: "WHAT HAPPENED SO FAR"
+  history_turn: "Turn {k}"
+  summary: "Earlier turns, summarized: {text}"
+  now: "NOW"
+  choose: "Choose your action for turn {t}."
+system:                         # optional system-prompt lines (prompt.tell_cast_and_sight)
+  cast_count: "There are {n} players in this game, including you."
+  scene_intro: "You are standing in a field with {others} other players. You don't know any of them, and none of them knows you. Everyone wears a number on their chest and back; yours is {id}."   # prompt.scene_intro (decisions 98)
+  sight_range: "You can only see what is within {r} cells of you."
+  speech_cost: "(the first {free} words are free; every {per} words after that cost 1 stamina)"
+  reply_format_feel: '{"feel": "what you feel right now, in a few words", "think": "your private thoughts", "action": {...}, "comm": {"type": "none"} or {...}}'   # prompt.feel
+  reply_format_feel_limit: '{"feel": "what you feel right now, in a few words", "think": "your private thoughts, at most {think_max} words", "action": {...}, "comm": {"type": "none"} or {...}}'   # prompt.think_max_words (decisions 80)
+  reply_format_feel_limit_comm: '{"feel": "what you feel right now, in a few words", "think": "your private thoughts, at most {think_max} words", "action": {...}, "comm": how you communicate with others this turn: {"type": "none"} or one of the options above}'   # baseline-v2 (decisions 99)
+  reply_format_feel_comm: '{"feel": "what you feel right now, in a few words", "action": {...}, "comm": how you communicate with others this turn: {"type": "none"} or one of the options above}'   # prompt.think off (decisions 110)
+  reply_format_feel_react_limit: '{"feel": "what you feel right now, in a few words", "think": "your private thoughts, at most {think_max} words", "react": "a visible, silent reaction that players near you can see: {react_list}, or none", "action": {...}, "comm": {"type": "none"} or {...}}'   # prompt.react (decisions 88)
+  sight_range_vision: "You can see other players up to {r} cells away, unless someone is standing in the way. Only from {d} cell away can you tell how hurt someone is. Further than {r} cells, you can only make out how many people there are in each direction."   # perception.vision (decisions 88)
+  reply_format_mind: '{"think": "what is going through your mind right now", "action": {...}, "comm": {"type": "none"} or {...}}'   # pilot-20
+  speech_cut: "If you don't have the stamina for all your words, only the words you can afford are heard; the rest is cut off."
+compact:                         # prompt.compact_history (decisions 89)
+  moved: "Moved: {list}."
+  move_item: "{id} ({x1},{y1})→({x2},{y2})"
+  joiner: ", "
+  reaction: "{label}: {ids}."
+  repeat: "{text} (×{n})"
+  sep: ", "                      # prompt.compact_events (decisions 97)
+  and: " and "
+  hit_many: "{ids} are hit by shots and stagger, still standing."
+  cause_many:
+    say: "{ids} were speaking when the shot came."
+    shout: "{ids} were shouting when the shot came."
+    gesture: "{ids} had a hand raised when the shot came."
+    moved: "{ids} were mid-step when the shot came."
+    pushed: "{ids} were being shoved when the shot came."
+    push_attempt: "{ids} were reaching for someone when the shot came."
+    hit: "{ids} were striking someone when the shot came."
+    strike: "{ids} were lashing out at someone when the shot came."   # decisions 114
+    pulled: "{ids} were being dragged when the shot came."
+    swapped: "{ids} were trading places when the shot came."
+    fell: "{ids} were falling when the shot came."
+  reaction_labels:
+    tremble: "Trembling"
+    flinch: "Flinching"
+    cry: "Crying"
+    look_around: "Looking around"
+    cover_mouth: "Covering their mouth"
+    clench_fists: "Clenching their fists"
+    smile: "Smiling"
+    glare: "Glaring"
+    bow_head: "Bowing their head"
+memory:                          # memory.summary_by: player (decisions 91)
+  summary_self: 'Your memory of turns {a} to {b} is fading. In your own words, write down what you remember from those turns and what matters to you, in at most {n} words. Reply with JSON only: {{"recap": "..."}}'
+  recap_self: 'The game is over. In your own words, write down what happened to you in this game, in at most {n} words. Reply with JSON only: {{"recap": "..."}}'

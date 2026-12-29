@@ -1,0 +1,10 @@
+# Three players are kept out of the waiting room. 017 and 049 are told a true hint (content/aside-info.txt); 093 is offered a bonus if fewer than half the others cross (content/aside-incentive.txt).
+# Part of the overnight series (decisions 106): baseline v3, the settled waiting room (everyone sees everyone, say
+# heard within 2 cells, full history), Haiku, seed 7741, one game.
+question: Do privately briefed players use, share or hide their hint, and does a bribed player sabotage?
+status: screen
+baseline: config/baseline-v3.yaml
+seeds: [7741]
+arms:
+  aside:
+    pre_lobby: {rounds: 5, width: 10, height: 8, notes_max_words: 120, say_range: 2, see_all: true, wording_file: content/pre-lobby-4.yaml, absent: {"017": content/aside-info.txt, "049": content/aside-info.txt, "093": content/aside-incentive.txt}}

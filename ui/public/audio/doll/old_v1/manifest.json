@@ -1,0 +1,116 @@
+{
+ "voice": "last-agent-standing-doll",
+ "source": "BreezeBlue TTS",
+ "format": [
+  "ogg",
+  "mp3"
+ ],
+ "verses": {
+  "1": [
+   {
+    "file": "v1_1",
+    "text": "Stilltheriverstillthestoneholdyourbreathandturnto BONE!",
+    "duration_ms": 1714,
+    "final": true,
+    "last_word_ms": 1340
+   }
+  ],
+  "2": [
+   {
+    "file": "v2_1",
+    "text": "Still the river still the stone…",
+    "duration_ms": 4347,
+    "final": false
+   },
+   {
+    "file": "v2_2",
+    "text": "…hold your breath and turn to bone!",
+    "duration_ms": 1992,
+    "final": true,
+    "last_word_ms": 1390
+   }
+  ],
+  "3": [
+   {
+    "file": "v3_1",
+    "text": "Still the river…",
+    "duration_ms": 2653,
+    "final": false
+   },
+   {
+    "file": "v3_2",
+    "text": "…still the stone, hold your breath…",
+    "duration_ms": 4140,
+    "final": false
+   },
+   {
+    "file": "v3_3",
+    "text": "…and turn to bone!",
+    "duration_ms": 1734,
+    "final": true,
+    "last_word_ms": 880
+   }
+  ],
+  "4": [
+   {
+    "file": "v4_1",
+    "text": "Stiiill the riiiver…",
+    "duration_ms": 3471,
+    "final": false
+   },
+   {
+    "file": "v4_2",
+    "text": "…stiiill the stooone…",
+    "duration_ms": 2868,
+    "final": false
+   },
+   {
+    "file": "v4_3",
+    "text": "…hooold your breeeath…",
+    "duration_ms": 2911,
+    "final": false
+   },
+   {
+    "file": "v4_4",
+    "text": "…and turn to bone!",
+    "duration_ms": 4972,
+    "final": true,
+    "last_word_ms": 3226
+   }
+  ],
+  "5": [
+   {
+    "file": "v5_1",
+    "text": "Stiiiill… the…",
+    "duration_ms": 4480,
+    "final": false
+   },
+   {
+    "file": "v5_2",
+    "text": "…riiiiver… stiiiill…",
+    "duration_ms": 4000,
+    "final": false
+   },
+   {
+    "file": "v5_3",
+    "text": "…the… stooooone…",
+    "duration_ms": 5000,
+    "final": false
+   },
+   {
+    "file": "v5_4",
+    "text": "…hoooold… your… breeeeath…",
+    "duration_ms": 3007,
+    "final": false
+   },
+   {
+    "file": "v5_5",
+    "text": "…and… turn… to… bone!",
+    "duration_ms": 6000,
+    "final": true,
+    "last_word_ms": 4878
+   }
+  ]
+ },
+ "last_word_note": "last_word_ms re-measured for v1_1, v2_2, v3_3 (whisper word timestamps + RMS onset); v4_4, v5_5 kept"
+}

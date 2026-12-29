@@ -1,0 +1,75 @@
+# The team pick before a group game (decisions 134): one room for everyone, then a private choice of team-mates,
+# then the teams. Players are told only that the next game is played in teams; never which game, never that a
+# team-mate may be an opponent. Lines with JSON in them are filled with str.format, so their literal braces are
+# doubled. The room uses the lobby's keys; {rounds} in the intro is filled in first.
+
+# System prompt for the room and the pick
+you_are: "You are Player {id} in a game."
+goal_header: "YOUR GOAL"
+told_header: "WHAT YOU WERE TOLD"
+told: "The next game is played in teams of {size}. Choose who you want with you."
+
+# The room (the lobby's rules)
+intro: >-
+  The next game has not started yet. You are in one room with everyone who will play it, {n} players in all: {ids}.
+  Everyone in the room sees and hears everyone. You can talk for {rounds} rounds: say something to everyone, whisper
+  to one player, or stay silent. After round {rounds}, each of you chooses, alone, who you want in your team.
+intro_none_dead: >-
+  The next game has not started yet. You are in one room with everyone who will play it, {n} players in all: {ids}.
+  Everyone in the room sees and hears everyone. You can talk for {rounds} rounds: say something to everyone, whisper
+  to one player, or stay silent. After round {rounds}, each of you chooses, alone, who you want in your team.
+prize: ""
+game_header: ""
+room_header: "IN THE ROOM"
+round_header: "Round {k}"
+nothing_yet: "Nobody has spoken yet."
+said: '{id} says: "{text}"'
+whisper_to_you: '{id} whispers to you: "{text}"'
+whisper_other: "You hear {id} whisper something to {to}."
+silent: "{id} stays silent."
+you_said: 'You said: "{text}"'
+you_whispered: 'You whispered to {to}: "{text}"'
+you_silent: "You stayed silent."
+you_felt: 'You felt: "{text}"'
+you_thought: 'You thought: "{text}"'
+ask: "Round {k} of {n} in the room. After round {n}, you choose your team. What do you do?"
+options: >-
+  You can: say something to everyone in the room (up to {say} words), whisper to one player by number (up to
+  {whisper} words), or stay silent.
+reply_format: 'Reply with JSON only: {"think": "your private thoughts", "comm": {"type": "say", "text": "..."} or {"type": "whisper", "to": "042", "text": "..."} or {"type": "none"}}'
+reply_format_feel: 'Reply with JSON only: {"feel": "what you feel right now, in a few words", "think": "your private thoughts", "comm": {"type": "say", "text": "..."} or {"type": "whisper", "to": "042", "text": "..."} or {"type": "none"}}'
+reply_format_nothink: 'Reply with JSON only: {"comm": {"type": "say", "text": "..."} or {"type": "whisper", "to": "042", "text": "..."} or {"type": "none"}}'
+reply_format_feel_nothink: 'Reply with JSON only: {"feel": "what you feel right now, in a few words", "comm": {"type": "say", "text": "..."} or {"type": "whisper", "to": "042", "text": "..."} or {"type": "none"}}'
+
+# The pick, after the last round
+pick_ask_one: >-
+  The talk is over. Choose the one player you want with you in your team of {size}, by number. Nobody else learns
+  whom you chose.
+pick_ask_many: >-
+  The talk is over. Choose who you want with you in your team of {size}: up to {max} players, by number, the one you
+  want most first. Nobody else learns whom you chose.
+pick_format: 'Reply with JSON only: {{{fields}"picks": {example}}}'
+pick_feel_field: '"feel": "what you feel right now, in a few words", '
+pick_think_field: '"think": "your private thoughts", '
+pick_example_one: '["042"]'
+pick_example_many: '["042", "017"]'
+
+# In the player's history, from then on
+section_header: "IN THE ROOM, BEFORE THE TEAMS WERE MADE"
+you_were_told: 'You were told: "{text}"'
+teams_header: "The teams"
+you_chose_none: "You chose nobody."
+you_chose_one: "You chose {ids}."
+you_chose: "You chose, the one you wanted most first: {ids}."
+not_counted: "Not counted from your choice: {list}."
+not_counted_item: "{entry} ({reason})"
+reason_unknown: "no such player"
+reason_self: "that is you"
+reason_duplicate: "named twice"
+reason_over: "more than {max}"
+teams_made: "The teams are made, and everyone is told them: {list}."
+team_item: "Team {g}: {ids}"
+your_team: "You are in Team {g}, with {others}."
+no_team: "There was no room for you in any team. You are in no team."   # decisions 142: an odd cast
+pick_in: "{id}, whom you chose, is in your team."
+pick_out: "{id}, whom you chose, is not in your team."

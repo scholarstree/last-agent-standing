@@ -1,0 +1,8 @@
+# The speech-rule test (decisions 94, 96), rerun on baseline v1 in the experiment format.
+question: Does telling players the doll hears voices change who survives and how they talk?
+baseline: config/baseline-v1.yaml
+seeds: [7741]
+arms:
+  hidden: {}
+  told: {announcements.briefing_file: content/briefing-06.txt}
+  no_rule: {rules.say_on_red: false}

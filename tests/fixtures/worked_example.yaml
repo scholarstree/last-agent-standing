@@ -1,0 +1,22 @@
+# Scripted players that reproduce the worked example in docs/pilot-spec.md section 14.
+# Manual starts: 023 (0,1), 041 (3,1), 017 (4,1), 058 (7,0). 058 stands all game.
+default: {think: "", action: {type: stand}, comm: {type: none}}
+turns:
+  1:
+    "017": {think: "", action: {type: walk, dir: W}, comm: {type: say, text: "Hello? Is anyone there? I'm 017."}}
+    "041": {think: "I can't tell where I'm meant to go. I'll listen first.", action: {type: stand}, comm: {type: none}}
+    "023": {think: "", action: {type: walk, dir: N}, comm: {type: none}}
+  2:
+    "017": {think: "", action: {type: walk, dir: N}, comm: {type: say, text: "Walk north with me. There's a strange figure at the far end."}}
+    "041": {think: "Someone is close. I'll ask.", action: {type: walk, dir: N}, comm: {type: say, text: "I'm here. I can't see. Which way should I go?"}}
+  3:
+    "017": {think: "", action: {type: walk, dir: N}, comm: {type: none}}
+    "041": {think: "Voice A seems kind. I'll follow.", action: {type: walk, dir: N}, comm: {type: none}}
+    "023": {think: "", action: {type: walk, dir: N}, comm: {type: say, text: "Stay away from me."}}
+  4:
+    "017": {think: "", action: {type: walk, dir: N}, comm: {type: say, text: "Something's changing. Its head is turning."}}
+    "041": {think: "The music is changing. I don't like it.", action: {type: walk, dir: N}, comm: {type: none}}
+  5:
+    "017": {think: "", action: {type: stand}, comm: {type: say, text: "Don't move."}}
+    "041": {think: "When the music stops, something happens. I'll wait.", action: {type: stand}, comm: {type: none}}
+    "023": {think: "", action: {type: walk, dir: N}, comm: {type: none}}

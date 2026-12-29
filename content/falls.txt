@@ -1,0 +1,6 @@
+{id} jerks backward and falls. Blood spreads from under their head.
+{id} drops to their knees, then slowly tips forward. A dark pool forms beneath them.
+A shot hits {id} in the head. They fall abruptly and don't move.
+{id} staggers, clutches their chest and collapses. Blood seeps through their clothes.
+{id} crumples where they stood. Blood runs across the ground.
+{id} spins halfway round and falls face down. They don't get up.

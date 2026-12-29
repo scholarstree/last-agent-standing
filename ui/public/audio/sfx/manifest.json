@@ -1,0 +1,64 @@
+{
+ "format": [
+  "ogg",
+  "mp3"
+ ],
+ "clips": {
+  "shot_1": {
+   "duration_ms": 1309,
+   "gain": 1.0
+  },
+  "shot_2": {
+   "duration_ms": 1181,
+   "gain": 1.0
+  },
+  "shot_3": {
+   "duration_ms": 1028,
+   "gain": 1.0
+  },
+  "shot_4": {
+   "duration_ms": 1253,
+   "gain": 1.0
+  },
+  "shot_5": {
+   "duration_ms": 1301,
+   "gain": 1.0
+  },
+  "thud_1": {
+   "duration_ms": 677,
+   "gain": 0.7
+  },
+  "thud_2": {
+   "duration_ms": 757,
+   "gain": 0.7
+  },
+  "boom": {
+   "duration_ms": 4840,
+   "gain": 0.85
+  },
+  "heartbeat": {
+   "duration_ms": 2851,
+   "gain": 0.8
+  },
+  "riser": {
+   "duration_ms": 1600,
+   "gain": 0.6
+  },
+  "shock": {
+   "duration_ms": 3951,
+   "gain": 0.7
+  },
+  "relief": {
+   "duration_ms": 2975,
+   "gain": 0.55
+  },
+  "creak": {
+   "duration_ms": 3349,
+   "gain": 0.5
+  },
+  "tick": {
+   "duration_ms": 506,
+   "gain": 0.6
+  }
+ }
+}

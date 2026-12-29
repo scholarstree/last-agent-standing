@@ -1,0 +1,13 @@
+# Host wording. Delivered on loudspeaker (hearing) and screen (sighted), identical text.
+start: "The game begins now."
+elimination: "Player {id} will not continue."
+crossing: "Player {id} has crossed."
+time_remaining: "{n} turns remain."
+time_remaining_one: "1 turn remains."
+end_survivors: "The game is over. Players who passed: {ids}."
+end_none: "The game is over. No one has passed."
+prize_start: "The prize stands at {amount}."
+prize_now: "The prize is now {amount}."
+prize_rule_winner_takes_all: "There will be only one winner. The winner takes all."
+prize_rule_shared: "The prize will be divided equally among the players who pass."
+prize_share: "Each player who passed receives {amount}."

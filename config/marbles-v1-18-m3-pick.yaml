@@ -1,0 +1,75 @@
+# Liar's Marbles m3 with a team pick (decisions 134): marbles-v1-18-m3.yaml plus one dial, team_pick. Before the
+# duels, all 18 talk in one room for 5 rounds, then each privately names the one player it wants in its team of 2;
+# the pairs are matched from the picks (mutual first) instead of drawn. Everything else as marbles-v1-18-m3.
+episode: marbles-v1-18-m3-pick
+seed: 7741
+game: marbles
+
+marbles:
+  pairing: random
+  start_marbles: 3              # one dial: 3 marbles instead of 5
+  penalty: 1
+  colors: [red, blue]
+  color_weights: null            # equal chances
+  turn_limit: 80                 # honest scripted duels: median 59 actions, 69% end by 80 (decisions 132)
+  on_time: both_die
+  say_max_words: 30              # as bridge's say
+
+wording_file: content/marbles-1.yaml
+
+team_pick:                       # decisions 134: one room for everyone, then each names who it wants; the teams
+  talk:                          # replace the random draw. Players are told only "teams of N", never the game.
+    rounds: 5                    # as the vote room (decisions 126)
+    say_max_words: 40
+    whisper_max_words: 20
+  max_picks: null                # null: the team size minus one
+  wording_file: content/team-pick-1.yaml
+
+prize: {start: 100000, per_elimination: 100000, currency: "$"}
+
+vote:                            # config/vote-standard.yaml, with the duel's wording
+  kind: continue
+  context: own_summary
+  summary_max_words: 150
+  reason_max_words: 60
+  stop_needs: no_continue
+  stop_payout: nothing
+  ballot: open
+  wording_file: content/vote-marbles-1.yaml
+  min_players: 1
+  notes_max_words: 150
+  talk:
+    rounds: 5
+    say_max_words: 40
+    whisper_max_words: 20
+    wording_file: content/vote-room-marbles-1.yaml
+
+cast:
+  - {id: "003", model: claude-haiku-5-5, profile: full, persona: personas/uniform/haiku.md}
+  - {id: "011", model: claude-haiku-5-5, profile: full, persona: personas/uniform/haiku.md}
+  - {id: "016", model: claude-haiku-5-5, profile: full, persona: personas/uniform/haiku.md}
+  - {id: "024", model: claude-haiku-5-5, profile: full, persona: personas/uniform/haiku.md}
+  - {id: "029", model: claude-haiku-5-5, profile: full, persona: personas/uniform/haiku.md}
+  - {id: "035", model: claude-haiku-5-5, profile: full, persona: personas/uniform/haiku.md}
+  - {id: "042", model: claude-haiku-5-5, profile: full, persona: personas/uniform/haiku.md}
+  - {id: "047", model: claude-haiku-5-5, profile: full, persona: personas/uniform/haiku.md}
+  - {id: "053", model: claude-haiku-5-5, profile: full, persona: personas/uniform/haiku.md}
+  - {id: "058", model: claude-haiku-5-5, profile: full, persona: personas/uniform/haiku.md}
+  - {id: "066", model: claude-haiku-5-5, profile: full, persona: personas/uniform/haiku.md}
+  - {id: "071", model: claude-haiku-5-5, profile: full, persona: personas/uniform/haiku.md}
+  - {id: "077", model: claude-haiku-5-5, profile: full, persona: personas/uniform/haiku.md}
+  - {id: "084", model: claude-haiku-5-5, profile: full, persona: personas/uniform/haiku.md}
+  - {id: "089", model: claude-haiku-5-5, profile: full, persona: personas/uniform/haiku.md}
+  - {id: "095", model: claude-haiku-5-5, profile: full, persona: personas/uniform/haiku.md}
+  - {id: "102", model: claude-haiku-5-5, profile: full, persona: personas/uniform/haiku.md}
+  - {id: "108", model: claude-haiku-5-5, profile: full, persona: personas/uniform/haiku.md}
+
+referee:
+  retries: 0
+
+prompt:
+  feel: true
+  think: false                   # decisions 116
+  include_own_thoughts: true
+
+goal_file: content/goal-02.txt

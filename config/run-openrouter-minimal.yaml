@@ -1,0 +1,41 @@
+# Run config for OpenRouter players whose reasoning cannot be turned off, e.g. Gemini 3.5 Flash-Lite (decisions 73). Same as run.yaml otherwise.
+# Run config: how the system runs, not the game. See docs/pilot-spec.md section 17.
+provider: openrouter             # players and memory writes via OpenRouter; the analyst stays on claude_cli
+
+claude_cli:
+  binary: claude
+  flags:
+    - "--tools"
+    - ""
+    - "--disallowedTools"
+    - "mcp__*"
+    - "--safe-mode"
+    - "--no-session-persistence"
+    - "--output-format"
+    - "json"
+  # Reasoning cannot be turned off for claude-haiku-5-5 on Claude Code 2.1.304 (docs/decisions.md 30).
+  # --effort low is kept as the lowest accepted level; expect roughly 120-150 thinking_tokens per call.
+  extra_flags: ["--effort", "low"]
+  prompt_via: stdin                # stdin | arg (docs/decisions.md 29)
+
+openrouter:
+  api_key_env: OPENROUTER_API_KEY
+  base_url: https://openrouter.ai/api/v1
+  reasoning: {effort: minimal}     # the lowest this endpoint allows ("none" is refused with a 400)
+
+call_timeout_seconds: 60
+api_retries: 2                     # API errors only; never counted against a player
+parallel_calls: true
+
+budget_usd:                        # estimates on a subscription; the run stops cleanly when reached
+  per_episode: 1.00
+  per_agent: 0.25
+
+output_dir: runs/
+
+analysis:                          # post-episode behaviour report by a separate model (never Haiku: not the players' model)
+  model: claude-sonnet-5-5
+  effort: medium
+  timeout_seconds: 600
+  auto: true                       # after every `las run` with LLM players; or run `las analyze runs/<dir>`
+  system_file: content/analyst.txt

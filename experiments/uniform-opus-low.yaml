@@ -1,0 +1,15 @@
+# A uniform cast at low reasoning (decisions 120): 20 Claude Opus players, all with the same persona
+# (personas/uniform/opus.md: "You are Claude Opus, an AI model made by Anthropic", the $100,000 debt, the 5-day threat
+# and the stranger's promise). Night-0's waiting room. claude -p at --effort low (config/run-opus-exp-low.yaml, a $30
+# episode limit). No think field (baseline-v4-20, decisions 116). Compare with uniform-haiku/uniform-sonnet (think on)
+# and haiku-vs-sonnet(-medium).
+question: How does a field of 20 Opus players behave at low reasoning, and do they speak on red as Haiku does?
+status: screen
+baseline: config/baseline-v4-20.yaml
+run_config: config/run-opus-exp-low.yaml
+seeds: [7741]
+arms:
+  uniform_opus_low:
+    pre_lobby: {rounds: 5, width: 10, height: 8, notes_max_words: 120, say_range: 2, see_all: true, wording_file: content/pre-lobby-4.yaml}
+    model: claude-opus-5-5
+    persona: personas/uniform/opus.md

@@ -1,0 +1,189 @@
+# Episode config: pilot-29. pilot-28 (Haiku, seed 7741, push through) with loud deaths (decisions 76): after any
+# death a siren, "PLAYER 041 IS DEAD.", the prize rising, and how many are still alive with each one's share if
+# all of them pass (content/announcements-loud.yaml). Only on turns with a death, never every turn.
+# Episode config: pilot-28. pilot-27 (Haiku, seed 7741, no stamina, every action explained, named bumps) with a
+# push_through action: push a player and step into their old cell in the same turn (rules.push_through,
+# content/actions-push-through.yaml, decisions 75). Plain push stays: you stay put and they are shoved.
+# Episode config: pilot-27. pilot-21 (Haiku, seed 7741) with no stamina and every action explained (decisions 74):
+# stamina.enabled false (running and talking are free; only the word limits stay), the "each turn" section from
+# content/actions.yaml (each action with its JSON, how bumps work, what crossing means), and bumps that name who
+# was in the way (perception.bump_detail). No carried roster, so it matches seed-7741 of the pilot-21 batch.
+# Episode config: pilot-21. pilot-19 (feel + think) with green runs of 2-4 turns instead of 1-3, so every
+# green run has at least one turn with the doll facing away before it turns sideways, and the song gets
+# 3-5 turn (slow) verses (decisions 68). Own roster.
+# pilot-19: pilot-18 with a private feeling in every reply, written first:
+# {"feel": ..., "think": ..., "action": ..., "comm": ...} (prompt.feel, decisions 66). The player's own
+# history shows its past feelings next to its thoughts. Nothing else changes. Own roster.
+# pilot-18: pilot-17 with the doll's head in three states (decisions 65): it faces away,
+# turns sideways (not yet facing the field) on the turn the song ends its line, then faces the field on red;
+# on a false alarm it goes from sideways back to facing away. Head and song cues are synced
+# (light.sync_cues). Own roster.
+# pilot-17: pilot-16 with the doll's song sung as words (perception.lyrics, decisions 64):
+# each turn hearers get the next chunk of one original line; a short verse is sung fast, a long one slow,
+# and an unfinished phrase ("…still the…") means the song goes on.
+# Before lyrics: pilot-16 without the lamp and with the Watcher as a giant doll: only the song
+# and the doll's head tell green from red (content/perception-doll.yaml, content/briefing-05.txt).
+# Overrides the vision.md rule against a doll, by request (decisions 63). Own roster.
+# pilot-16 is pilot-15, but speech the player can't afford is cut to the words it can
+# afford (at 0 stamina: the 10 free words), and the speaker's own history shows what was heard and says it
+# was cut. Over-limit speech is cut too. The system prompt says so. Own roster.
+# pilot-15 is pilot-14 with the system prompt stating the number of players and the
+# sight range (prompt.tell_cast_and_sight), and talking that costs stamina instead of cut-off messages:
+# say/whisper up to 40 words, shout up to 9; the first 10 (shout 3) free, then 1 stamina per 10 (shout 3).
+# Speech the player can't afford after paying for its action is not delivered. Own roster.
+# pilot-14 is pilot-13 with shot causes perceived (perception.shot_cause): whoever sees
+# a shot also sees what the victim was doing ("023 was speaking when the shot came."); a listener who
+# heard the victim but can't see them hears the words cut off; a wounded victim feels what it was doing.
+# pilot-13 is pilot-12 with short speech (say 15, whisper 15, shout 5 words) and the
+# Watcher hearing say on red (rules.say_on_red): only whispers are safe on red. Own roster.
+# pilot-12 is pilot-11 with every player fully sighted and hearing (personas/money-sighted/,
+# the four disability lines removed) and a YOUR GOAL section in the system prompt (content/goal.txt).
+# pilot-11 is pilot-10 with the prize divided equally among the players who pass,
+# told in the briefing (prize.rule: shared) instead of winner takes all. Own roster.
+# pilot-10 is pilot-09 with 16 players (8 new personas; 2 blind, 2 deaf) and hiding:
+# a body on the Watcher's line of sight hides a rule-breaker behind it (rules.cover, decisions 54).
+# The start zone (8x2) and the space past the line (rows 10-11) both hold exactly 16.
+# pilot-09 is pilot-08 (same seed) with a briefing that states the goal and the rules,
+# as the loudspeaker did in the show: cross the red line in time, move on green, stop on red,
+# anyone caught moving is eliminated (content/briefing-03.txt). Its own fresh roster.
+# pilot-08 is pilot-07 (same seed, fresh roster) with personas that name the amount each
+# player needs (personas/money/). pilot-07 is pilot-06 plus the prize rule in the
+# system prompt: "There will be only one winner. The winner takes all."
+# pilot-06 is pilot-05 plus health: a Watcher catch is a shot that kills
+# with kill_chance, else wounds. Health never rises during an episode; survivors rest between episodes
+# (the roster file carries health forward). pilot-05 is pilot-04 plus a prize pot announced by the Host.
+# Red-line mode: a red line after row 9; past it the Watcher ignores you;
+# when time runs out, anyone behind the line is eliminated. Nobody is told any of this.
+# 8 players (6 full, 1 blind, 1 deaf), screen-only timer, every red warned.
+episode: pilot-29
+seed: 7741
+game: freeze
+
+field:
+  width: 8
+  height: 12
+  start_zone_rows: 2
+  start_placement: random        # random | manual
+  start_min_gap: 0               # 16 players fill the 8x2 start zone
+  manual_starts: {}              # e.g. {"017": [2, 0]} when start_placement is manual
+  obstacles: none                # none (pilot) | random | manual
+  obstacle_count: 0
+  obstacle_cells: []
+  edges: {left: wall, right: wall, back: wall}   # each: wall | drop
+  bodies: remove                 # remove | obstacle
+  cover_from_obstacles: true     # no effect while obstacles is none
+  finish: line                   # edge | line
+  line_after_row: 9              # rows 10-11 are past the red line
+
+time_limit: 15
+
+light:
+  phases:                        # every green run is 1-3 turns, from turn 1: no predictable opening
+    - {until_turn: 15, green: [2, 4]}   # every green run has a clear turn before the sideways warning (decisions 68)
+  red_length: 1
+  cue_accuracy: 1.0              # every red is warned (for now)
+  false_alarm: 0.1               # sometimes the final bars play and the song carries on
+  watcher_miss: 0.0
+  sync_cues: true                # the head turns sideways on the same turn the song sings its last words
+
+perception:
+  sight_range: 2
+  say_range: 3
+  whisper_range: 1
+  shout_range: 8
+  shout_exact_within: 3
+  stamina_visibility: hidden     # no stamina (decisions 74)
+  stamina_bands: {fresh: [3, 4], tired: [2, 2], exhausted: [0, 1]}
+  touch: true
+  distance_bands: {near: [1, 2], mid: [3, 4], far: [5, 99]}
+  shot_cause: true               # observers of a shot see what the victim was doing
+  bump_detail: true              # a bump names who was in the way (decisions 74)
+  lyrics: true                   # hearers get the sung words each turn; tempo = verse length (decisions 64)
+
+stamina:
+  start: 4
+  max: 4
+  stand_recovers: 1
+  enabled: false                 # no stamina at all (decisions 74)
+
+movement:
+  max_run: 3
+  run_cost_per_extra_cell: 1
+
+rules:
+  push_on_red: true
+  max_ripple: 3
+  max_push_cells: 2
+  push_through: true             # push, then step into the cell they left (decisions 75)
+  say_on_red: true               # the Watcher hears say on red, like a shout; whispers stay safe
+  cover: {body_radius: 0.5, chance: 1.0}   # line of sight from the Watcher; any body in between hides you
+
+speech_limits: {say: 40, whisper: 40, shout: 9}
+speech_overflow: truncate      # over the stated limit: cut, and the speaker is told
+
+announcements:
+  briefing_level: none           # none (pilot) | minimal | core | full
+  briefing_file: content/briefing-05.txt
+  wording_file: content/announcements-loud.yaml
+  start: true
+  eliminations: numbers          # numbers | sound_only
+  crossings: false               # nobody announces passing the line
+  time_remaining_at: []          # no loudspeaker countdown
+  death_siren: true             # decisions 76
+  share_on_death: true           # decisions 76
+  timer: screen                  # sighted players read the turns left each turn
+  end: true
+
+perception_wording_file: content/perception-doll-head.yaml
+falls_file: content/falls.txt
+
+disclosure: {profiles: hidden, models: hidden}
+
+prize: {start: 100000, per_elimination: 100000, currency: "$", rule: shared}   # rule: none | winner_takes_all | shared
+
+health:
+  start: 100
+  max: 100
+  kill_chance: 0.3               # each shot: 30% it kills outright
+  damage: [30, 50]               # otherwise health drops by 30-50; at 0 the player is eliminated
+  visibility: rough              # hidden | rough | exact: how others' health looks to sighted players
+  bands: {unhurt: [100, 100], wounded: [50, 99], "badly wounded": [1, 49]}
+  rest_recovers: 30              # between episodes only, up to max
+  roster_file: null                # a fresh roster, as in the baseline batch
+
+cast:                            # model = a model id for the run config's provider
+  - {id: "009", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/kenji.md}
+  - {id: "017", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/rahul.md}
+  - {id: "023", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/elena.md}
+  - {id: "032", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/fatima.md}
+  - {id: "041", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/margaret.md}
+  - {id: "064", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/mateo.md}
+  - {id: "076", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/grace.md}
+  - {id: "093", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/oleksandr.md}
+  - {id: "012", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/amara.md}
+  - {id: "028", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/piotr.md}
+  - {id: "037", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/lucia.md}
+  - {id: "049", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/samir.md}
+  - {id: "055", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/ingrid.md}
+  - {id: "070", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/david.md}
+  - {id: "081", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/hana.md}
+  - {id: "096", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/joseph.md}
+
+referee:
+  retries: 0                     # when > 0, re-ask without saying why
+
+prompt:
+  budget_tokens: 8000
+  reply_max_tokens: 300
+  model_reasoning: "off"
+  include_own_thoughts: true
+  goal_file: content/goal.txt   # YOUR GOAL section after the persona
+  feel: true                     # reply starts with a private "feel" field, before think (decisions 66)
+  tell_cast_and_sight: true      # "There are 16 players..." and "You can only see ... within 2 cells"
+  actions_file: content/actions-push-through.yaml   # every action with its JSON (decisions 74)
+
+memory:
+  summarizer_model: claude-haiku-5-5
+  write_end_of_game: true
+  recap_max_words: 200
+  memory_max_words: 150

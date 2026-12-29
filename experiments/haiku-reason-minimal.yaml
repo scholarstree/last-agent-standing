@@ -1,0 +1,12 @@
+# Haiku reasoning effort minimal (decisions 117): 20 uniform Haiku players on baseline-v4-20 (no think field), night-0's
+# waiting room, Claude Haiku 5.5 through OpenRouter at reasoning effort minimal (config/run-haiku-or-minimal.yaml).
+# Pair: experiments/haiku-reason-minimal.yaml and haiku-reason-low.yaml, the same game but for the effort.
+question: Does Haiku's hidden reasoning effort (minimal) change how it plays without a think field?
+status: screen
+baseline: config/baseline-v4-20.yaml
+run_config: config/run-haiku-or-minimal.yaml
+seeds: [7741]
+arms:
+  haiku_minimal:
+    pre_lobby: {rounds: 5, width: 10, height: 8, notes_max_words: 120, say_range: 2, see_all: true, wording_file: content/pre-lobby-4.yaml}
+    model: anthropic/claude-haiku-5.5

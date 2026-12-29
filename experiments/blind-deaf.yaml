@@ -1,0 +1,13 @@
+# One blind and one deaf player among 16 (the owner's request, 2026-10-22). Margaret (041) is blind and Hana (081)
+# is deaf, with the persona versions that say so (personas/money/). Everyone else is unchanged.
+question: How do one blind and one deaf player fare, and do others help them?
+status: screen
+baseline: config/baseline-v1.yaml
+seeds: [7741]
+arms:
+  all_full: {}
+  blind_deaf:
+    cast.041.profile: blind
+    cast.041.persona: personas/money/margaret.md
+    cast.081.profile: deaf
+    cast.081.persona: personas/money/hana.md

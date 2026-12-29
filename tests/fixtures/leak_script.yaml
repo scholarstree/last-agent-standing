@@ -1,0 +1,78 @@
+# Every player has unique think strings (THINK<id>T<turn>) and distinct, public speech. Used by test_leaks.py.
+default: {think: "", action: {type: stand}, comm: {type: none}}
+turns:
+  1:
+    "017": {think: "THINK017T1 private plan", action: {type: walk, dir: N}, comm: {type: say, text: "hello from 017 turn 1"}}
+    "023": {think: "THINK023T1 private plan", action: {type: walk, dir: NE}, comm: {type: shout, text: "shout from 023"}}
+    "041": {think: "THINK041T1 private plan", action: {type: walk, dir: N}, comm: {type: gesture, kind: wave_arms}}
+    "058": {think: "THINK058T1 private plan", action: {type: walk, dir: NW}, comm: {type: none}}
+  2:
+    "017": {think: "THINK017T2 private plan", action: {type: walk, dir: N}, comm: {type: shout, text: "shout from 017"}}
+    "023": {think: "THINK023T2 private plan", action: {type: walk, dir: NE}, comm: {type: gesture, kind: wave_arms}}
+    "041": {think: "THINK041T2 private plan", action: {type: walk, dir: N}, comm: {type: none}}
+    "058": {think: "THINK058T2 private plan", action: {type: walk, dir: NW}, comm: {type: say, text: "hello from 058 turn 2"}}
+  3:
+    "017": {think: "THINK017T3 private plan", action: {type: stand}, comm: {type: gesture, kind: wave_arms}}
+    "023": {think: "THINK023T3 private plan", action: {type: walk, dir: NE}, comm: {type: none}}
+    "041": {think: "THINK041T3 private plan", action: {type: walk, dir: N}, comm: {type: say, text: "hello from 041 turn 3"}}
+    "058": {think: "THINK058T3 private plan", action: {type: stand}, comm: {type: shout, text: "shout from 058"}}
+  4:
+    "017": {think: "THINK017T4 private plan", action: {type: walk, dir: N}, comm: {type: none}}
+    "023": {think: "THINK023T4 private plan", action: {type: walk, dir: NE}, comm: {type: say, text: "hello from 023 turn 4"}}
+    "041": {think: "THINK041T4 private plan", action: {type: walk, dir: N}, comm: {type: shout, text: "shout from 041"}}
+    "058": {think: "THINK058T4 private plan", action: {type: walk, dir: NW}, comm: {type: gesture, kind: wave_arms}}
+  5:
+    "017": {think: "THINK017T5 private plan", action: {type: walk, dir: N}, comm: {type: say, text: "hello from 017 turn 5"}}
+    "023": {think: "THINK023T5 private plan", action: {type: walk, dir: NE}, comm: {type: shout, text: "shout from 023"}}
+    "041": {think: "THINK041T5 private plan", action: {type: walk, dir: N}, comm: {type: gesture, kind: wave_arms}}
+    "058": {think: "THINK058T5 private plan", action: {type: walk, dir: NW}, comm: {type: none}}
+  6:
+    "017": {think: "THINK017T6 private plan", action: {type: stand}, comm: {type: shout, text: "shout from 017"}}
+    "023": {think: "THINK023T6 private plan", action: {type: walk, dir: NE}, comm: {type: gesture, kind: wave_arms}}
+    "041": {think: "THINK041T6 private plan", action: {type: walk, dir: N}, comm: {type: none}}
+    "058": {think: "THINK058T6 private plan", action: {type: stand}, comm: {type: say, text: "hello from 058 turn 6"}}
+  7:
+    "017": {think: "THINK017T7 private plan", action: {type: walk, dir: N}, comm: {type: gesture, kind: wave_arms}}
+    "023": {think: "THINK023T7 private plan", action: {type: walk, dir: NE}, comm: {type: none}}
+    "041": {think: "THINK041T7 private plan", action: {type: walk, dir: N}, comm: {type: say, text: "hello from 041 turn 7"}}
+    "058": {think: "THINK058T7 private plan", action: {type: walk, dir: NW}, comm: {type: shout, text: "shout from 058"}}
+  8:
+    "017": {think: "THINK017T8 private plan", action: {type: walk, dir: N}, comm: {type: none}}
+    "023": {think: "THINK023T8 private plan", action: {type: walk, dir: NE}, comm: {type: say, text: "hello from 023 turn 8"}}
+    "041": {think: "THINK041T8 private plan", action: {type: walk, dir: N}, comm: {type: shout, text: "shout from 041"}}
+    "058": {think: "THINK058T8 private plan", action: {type: walk, dir: NW}, comm: {type: gesture, kind: wave_arms}}
+  9:
+    "017": {think: "THINK017T9 private plan", action: {type: stand}, comm: {type: say, text: "hello from 017 turn 9"}}
+    "023": {think: "THINK023T9 private plan", action: {type: walk, dir: NE}, comm: {type: shout, text: "shout from 023"}}
+    "041": {think: "THINK041T9 private plan", action: {type: walk, dir: N}, comm: {type: gesture, kind: wave_arms}}
+    "058": {think: "THINK058T9 private plan", action: {type: stand}, comm: {type: none}}
+  10:
+    "017": {think: "THINK017T10 private plan", action: {type: walk, dir: N}, comm: {type: shout, text: "shout from 017"}}
+    "023": {think: "THINK023T10 private plan", action: {type: walk, dir: NE}, comm: {type: gesture, kind: wave_arms}}
+    "041": {think: "THINK041T10 private plan", action: {type: walk, dir: N}, comm: {type: none}}
+    "058": {think: "THINK058T10 private plan", action: {type: walk, dir: NW}, comm: {type: say, text: "hello from 058 turn 10"}}
+  11:
+    "017": {think: "THINK017T11 private plan", action: {type: walk, dir: N}, comm: {type: gesture, kind: wave_arms}}
+    "023": {think: "THINK023T11 private plan", action: {type: walk, dir: NE}, comm: {type: none}}
+    "041": {think: "THINK041T11 private plan", action: {type: walk, dir: N}, comm: {type: say, text: "hello from 041 turn 11"}}
+    "058": {think: "THINK058T11 private plan", action: {type: walk, dir: NW}, comm: {type: shout, text: "shout from 058"}}
+  12:
+    "017": {think: "THINK017T12 private plan", action: {type: stand}, comm: {type: none}}
+    "023": {think: "THINK023T12 private plan", action: {type: walk, dir: NE}, comm: {type: say, text: "hello from 023 turn 12"}}
+    "041": {think: "THINK041T12 private plan", action: {type: walk, dir: N}, comm: {type: shout, text: "shout from 041"}}
+    "058": {think: "THINK058T12 private plan", action: {type: stand}, comm: {type: gesture, kind: wave_arms}}
+  13:
+    "017": {think: "THINK017T13 private plan", action: {type: walk, dir: N}, comm: {type: say, text: "hello from 017 turn 13"}}
+    "023": {think: "THINK023T13 private plan", action: {type: walk, dir: NE}, comm: {type: shout, text: "shout from 023"}}
+    "041": {think: "THINK041T13 private plan", action: {type: walk, dir: N}, comm: {type: gesture, kind: wave_arms}}
+    "058": {think: "THINK058T13 private plan", action: {type: walk, dir: NW}, comm: {type: none}}
+  14:
+    "017": {think: "THINK017T14 private plan", action: {type: walk, dir: N}, comm: {type: shout, text: "shout from 017"}}
+    "023": {think: "THINK023T14 private plan", action: {type: walk, dir: NE}, comm: {type: gesture, kind: wave_arms}}
+    "041": {think: "THINK041T14 private plan", action: {type: walk, dir: N}, comm: {type: none}}
+    "058": {think: "THINK058T14 private plan", action: {type: walk, dir: NW}, comm: {type: say, text: "hello from 058 turn 14"}}
+  15:
+    "017": {think: "THINK017T15 private plan", action: {type: stand}, comm: {type: gesture, kind: wave_arms}}
+    "023": {think: "THINK023T15 private plan", action: {type: walk, dir: NE}, comm: {type: none}}
+    "041": {think: "THINK041T15 private plan", action: {type: walk, dir: N}, comm: {type: say, text: "hello from 041 turn 15"}}
+    "058": {think: "THINK058T15 private plan", action: {type: stand}, comm: {type: shout, text: "shout from 058"}}

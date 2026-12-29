@@ -1,0 +1,15 @@
+# Do players talk to one person when it is easy? Both arms have the waiting room of experiments/lobby.yaml.
+# lobby_direct adds a say that can name who it is for (rules.say_to) and whispers to anyone within 2 cells
+# (perception.whisper_range 2), described in content/actions-07.yaml; both apply in the room and in the game.
+question: Does an addressed say and an easier whisper make players talk to one specific person?
+status: screen
+baseline: config/baseline-v2.yaml
+seeds: [7741]
+arms:
+  lobby:
+    pre_lobby: {rounds: 10, width: 10, height: 8, notes_max_words: 120}
+  lobby_direct:
+    pre_lobby: {rounds: 10, width: 10, height: 8, notes_max_words: 120}
+    rules.say_to: true
+    perception.whisper_range: 2
+    prompt.actions_file: content/actions-07.yaml

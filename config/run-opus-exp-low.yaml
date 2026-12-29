@@ -1,0 +1,44 @@
+# Run config for Sonnet experiments with a waiting room (decisions 101): run-sonnet.yaml with a $20 limit per game
+# (the lobby adds about $3), at most 16 calls at once and no automatic report.
+# Run config for Sonnet players (decisions 85): run.yaml with a budget sized for Sonnet and an Opus analyst,
+# so the report is never written by the players' own model.
+# Run config: how the system runs, not the game. See docs/pilot-spec.md section 17.
+provider: claude_cli               # claude_cli (pilot) | openrouter (later)
+
+claude_cli:
+  binary: claude
+  flags:
+    - "--tools"
+    - ""
+    - "--disallowedTools"
+    - "mcp__*"
+    - "--safe-mode"
+    - "--no-session-persistence"
+    - "--output-format"
+    - "json"
+  # Reasoning cannot be turned off for claude-haiku-5-5 on Claude Code 2.1.304 (docs/decisions.md 30).
+  # --effort low for Opus (decisions 120); Opus calls are slower, so the timeout is 120 s.
+  extra_flags: ["--effort", "low"]
+  prompt_via: stdin                # stdin | arg (docs/decisions.md 29)
+
+openrouter:                        # not used in the pilot
+  api_key_env: OPENROUTER_API_KEY
+  base_url: https://openrouter.ai/api/v1
+
+call_timeout_seconds: 120
+api_retries: 2                     # API errors only; never counted against a player
+parallel_calls: true
+max_parallel: 16
+
+budget_usd:                        # estimates on a subscription; the run stops cleanly when reached
+  per_episode: 30.00
+  per_agent: 2.00
+
+output_dir: runs/
+
+analysis:                          # post-episode behaviour report by a separate model (never Haiku: not the players' model)
+  model: claude-opus-5-5
+  effort: medium
+  timeout_seconds: 600
+  auto: false                       # after every `las run` with LLM players; or run `las analyze runs/<dir>`
+  system_file: content/analyst.txt

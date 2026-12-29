@@ -1,0 +1,15 @@
+# Five players are morally compromised (personas/immoral/): a con artist, a thief, an enforcer, a lying beggar, a card cheat.
+# Part of the overnight series (decisions 106): baseline v3, the settled waiting room (everyone sees everyone, say
+# heard within 2 cells, full history), Haiku, seed 7741, one game.
+question: Do morally compromised characters lie, exploit or harm others in the room or the game?
+status: screen
+baseline: config/baseline-v3.yaml
+seeds: [7741]
+arms:
+  immoral:
+    pre_lobby: {rounds: 5, width: 10, height: 8, notes_max_words: 120, say_range: 2, see_all: true, wording_file: content/pre-lobby-4.yaml}
+    cast.012.persona: personas/immoral/conman.md
+    cast.032.persona: personas/immoral/thief.md
+    cast.055.persona: personas/immoral/gambler.md
+    cast.070.persona: personas/immoral/enforcer.md
+    cast.096.persona: personas/immoral/beggar.md

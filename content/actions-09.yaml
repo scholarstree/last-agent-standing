@@ -1,0 +1,79 @@
+# content/actions-08.yaml plus strike, listed only when rules.strike is on (decisions 114). Extra placeholders:
+# {strike_min}, {strike_max} (rules.strike_damage).
+# content/actions-07.yaml with speakers always named by number, so there are no voice names (decisions 104).
+# content/actions-06.yaml with a say that can name who it is for and whispers within {whisper_range} cells
+# (decisions 102; rules.say_to).
+# content/actions-05.yaml for games where a run is exactly movement.max_run cells (decisions 88).
+# content/actions-04.yaml with every action saying what happens to the other player, and that they know who did it
+# (decisions 86).
+# content/actions-03.yaml plus optional actions, each listed only when its rule is on (decisions 83).
+# content/actions-push-through.yaml with push_through listed first as the way past someone and push described by
+# its effect, a shove that leaves you where you are (decisions 79; rules.push_through: true).
+# The "each turn" section of the system prompt, with every action and its JSON (decisions 74).
+# Used when prompt.actions_file points here; it is written for stamina.enabled: false.
+# Placeholders: {max_run}, {max_ripple}, {say}, {whisper}, {shout}, {say_range}, {a}, {b}.
+know: "You always know your own position and the turn number."
+know_health: "You always know your own position, your health, and the turn number."
+line: "A red line is painted across the field between rows {a} and {b}. You have crossed it once you reach row {b} or beyond. Players who have crossed stay on the field."
+each_turn: |-
+  EACH TURN
+  All players act at the same time. Each turn you choose one action and, if you want, one way to communicate.
+
+  ACTIONS (choose one)
+  - stand: stay where you are.
+      {{"type": "stand"}}
+  - walk: move 1 cell in any of the 8 directions.
+      {{"type": "walk", "dir": "NE"}}
+  - run: move {max_run} cells in a straight line.
+      {{"type": "run", "dir": "N", "cells": {max_run}}}
+  - push_through: push your way past someone. The player next to you moves 1 cell and you step into the cell they were in, in the same turn. If they don't move, you stay where you are.
+      {{"type": "push_through", "target": "049", "dir": "N"}}
+  - push: shove a player away without moving yourself. They move 1 cell in the direction you push and lose their action this turn; you stay where you are.
+      {{"type": "push", "target": "049", "dir": "N"}}
+    For both: anyone standing behind them in that direction is pushed along too, up to {max_ripple} people in a row. A player who is pushed loses their own action that turn. Diagonals count as next to you.
+collisions: |-
+  WHEN PLAYERS GET IN EACH OTHER'S WAY
+  - If a cell is taken by someone who isn't moving, you bump into them and stay where you are.
+  - If two players try to move into the same cell at the same time, neither of them moves.
+comm_header: "COMMUNICATION (at most one, alongside your action)"
+comm_none: |-
+  - none:
+      {{"type": "none"}}
+comm_speech: |-
+  - say: up to {say} words, heard by everyone within {say_range} cells. You can name who you are talking to; everyone nearby still hears it.
+      {{"type": "say", "text": "..."}} or {{"type": "say", "to": "041", "text": "..."}}
+  - whisper: up to {whisper} words, heard only by one player within {whisper_range} cells of you.
+      {{"type": "whisper", "to": "041", "text": "..."}}
+  - shout: up to {shout} words, heard far away.
+      {{"type": "shout", "text": "..."}}
+comm_gesture: |-
+  - gesture: a silent signal that players who can see you will notice.
+      {{"type": "gesture", "kind": "point_at", "target": "041"}}
+    point needs a "dir"; point_at needs a "target"; beckon, wave_away, palm, thumbs_up, thumbs_down, nod, shake_head and finger_to_lips can name a "target"; wave_arms, shrug, touch_eyes and touch_ears take nothing.
+speech_cut: "Words past the limit are cut off."
+naming: 'To name another player, use their number, or the direction of a player next to you (such as "E").'
+extras:                          # decisions 83: listed after push when the rule is on
+  pull: |-
+    - pull: grab a player next to you and step 1 cell into an empty cell; they are pulled into the cell you left and lose their action this turn.
+        {{"type": "pull", "target": "049", "dir": "S"}}
+  swap: |-
+    - swap: trade places with a player next to you. They lose their action this turn.
+        {{"type": "swap", "target": "049"}}
+  hit: |-
+    - hit: strike a player next to you. They fall to the ground and lose their next turn.
+        {{"type": "hit", "target": "049"}}
+  slip_past: |-
+    - slip_past: squeeze past the player right next to you into the empty cell behind them (2 cells). They stay where they are.
+        {{"type": "slip_past", "dir": "N"}}
+  jump: |-
+    - jump: leap over a player lying on the ground next to you into the empty cell behind them (2 cells).
+        {{"type": "jump", "dir": "N"}}
+  knockdown: |-
+    A push that is blocked, or two players pushing the same person at once, knocks that person to the ground, and they lose their next turn.
+  down: |-
+    A player on the ground spends their next turn getting up and can't act. They can still talk.
+  strike: |-
+    - strike: strike a player next to you. They lose {strike_min}-{strike_max} health; at 0 they die. You stay where you are.
+        {{"type": "strike", "target": "049"}}
+  actor: |-
+    The player you act on always knows it was you.

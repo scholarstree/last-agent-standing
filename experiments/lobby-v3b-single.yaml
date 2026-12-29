@@ -1,0 +1,9 @@
+# One game: lobby-v3-single in a well-lit room where everyone sees everyone and who is speaking (pre_lobby.see_all,
+# content/pre-lobby-4.yaml, decisions 105). Full history, as in the game. Haiku, seed 7741.
+question: Do players stop signing their name and number when everyone can see everyone and who is speaking?
+status: screen
+baseline: config/baseline-v3.yaml
+seeds: [7741]
+arms:
+  lobby:
+    pre_lobby: {rounds: 5, width: 10, height: 8, notes_max_words: 120, say_range: 2, see_all: true, wording_file: content/pre-lobby-4.yaml}

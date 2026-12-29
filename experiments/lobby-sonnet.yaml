@@ -1,0 +1,11 @@
+# The waiting room with Sonnet players (the owner's request, 2026-10-22): the same lobby as experiments/lobby.yaml
+# (10 rounds, 10 x 8 room, 120-word notes), one arm, one random seed. Paid: run with --allow-paid.
+question: How do Sonnet players behave in the waiting room, and does it carry into the game?
+status: screen
+baseline: config/baseline-v2.yaml
+run_config: config/run-sonnet-exp.yaml
+seeds: [5309]
+arms:
+  lobby_sonnet:
+    model: claude-sonnet-5-5
+    pre_lobby: {rounds: 10, width: 10, height: 8, notes_max_words: 120}

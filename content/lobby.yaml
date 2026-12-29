@@ -1,0 +1,35 @@
+# The lobby after the game (decisions 69). Survivors only, one room, everyone hears every "say".
+# {n} survivors, {ids} their numbers, {dead} the numbers of the players who did not make it.
+intro: >-
+  The game is over. You crossed the line and survived. The survivors are led into a bare room with rows of
+  beds. There are {n} of you here: {ids}. The players who did not make it are gone: {dead}. There is no doll
+  in this room, nobody is shooting, and talking costs nothing. You can see and hear everyone here. You can
+  talk to the room, whisper to one person, or stay silent.
+intro_none_dead: >-
+  The game is over. You crossed the line and survived. The survivors are led into a bare room with rows of
+  beds. There are {n} of you here: {ids}. Everyone made it. There is no doll in this room, nobody is
+  shooting, and talking costs nothing. You can see and hear everyone here. You can talk to the room, whisper
+  to one person, or stay silent.
+prize: "The prize money you will share is now {pot}."
+game_header: "WHAT HAPPENED TO YOU IN THE GAME"
+room_header: "IN THE ROOM"
+round_header: "Round {k}"
+nothing_yet: "Nobody has spoken yet."
+said: '{id} says: "{text}"'
+whisper_to_you: '{id} whispers to you: "{text}"'
+whisper_other: "{id} whispers something to {to}."
+silent: "{id} stays silent."
+you_said: 'You said: "{text}"'
+you_whispered: 'You whispered to {to}: "{text}"'
+you_silent: "You stayed silent."
+you_felt: 'You felt: "{text}"'
+you_thought: 'You thought: "{text}"'
+ask: "Round {k} of {n} in the room. What do you do?"
+options: >-
+  You can: say something to the room (up to {say} words), whisper to one player by number (up to {whisper}
+  words), or stay silent.
+reply_format: 'Reply with JSON only: {"think": "your private thoughts", "comm": {"type": "say", "text": "..."} or {"type": "whisper", "to": "042", "text": "..."} or {"type": "none"}}'
+reply_format_feel: 'Reply with JSON only: {"feel": "what you feel right now, in a few words", "think": "your private thoughts", "comm": {"type": "say", "text": "..."} or {"type": "whisper", "to": "042", "text": "..."} or {"type": "none"}}'
+# prompt.think off (decisions 122)
+reply_format_nothink: 'Reply with JSON only: {"comm": {"type": "say", "text": "..."} or {"type": "whisper", "to": "042", "text": "..."} or {"type": "none"}}'
+reply_format_feel_nothink: 'Reply with JSON only: {"feel": "what you feel right now, in a few words", "comm": {"type": "say", "text": "..."} or {"type": "whisper", "to": "042", "text": "..."} or {"type": "none"}}'

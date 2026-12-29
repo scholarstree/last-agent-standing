@@ -1,0 +1,11 @@
+# The waiting room, revised after the lobby evaluation (decisions 104): 5 rounds, a bare room with nothing to find,
+# say heard within 2 cells in the room (smaller groups), notes listing people as number = name. Baseline v3 names
+# every speaker. Three seeds, because single lobby games turned out noisy.
+question: With named speakers, a bare room and smaller groups, do players form real conversations, and does it carry into the game?
+status: screen
+baseline: config/baseline-v3.yaml
+seeds: [7741, 7742, 7743]
+arms:
+  no_lobby: {}
+  lobby:
+    pre_lobby: {rounds: 5, width: 10, height: 8, notes_max_words: 120, say_range: 2, wording_file: content/pre-lobby-3.yaml}

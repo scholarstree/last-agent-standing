@@ -1,0 +1,168 @@
+{
+ "voice": "last-agent-standing-doll",
+ "source": "verses 2-5: one take per verse, stretched and cut in its pauses (art/audio/doll/split_verses.py); v1_1 its own take",
+ "format": [
+  "ogg",
+  "mp3"
+ ],
+ "verses": {
+  "1": [
+   {
+    "file": "v1_1",
+    "text": "Stilltheriverstillthestoneholdyourbreathandturnto BONE!",
+    "duration_ms": 1714,
+    "final": true,
+    "last_word_ms": 1340
+   }
+  ],
+  "2": [
+   {
+    "file": "v2_1",
+    "text": "Still the river still the stone…",
+    "duration_ms": 4127,
+    "final": false,
+    "last_word_ms": null,
+    "full_at_ms": 0
+   },
+   {
+    "file": "v2_2",
+    "text": "…hold your breath and turn to bone!",
+    "duration_ms": 3873,
+    "final": true,
+    "last_word_ms": 3027,
+    "full_at_ms": 4127
+   }
+  ],
+  "3": [
+   {
+    "file": "v3_1",
+    "text": "Still the river…",
+    "duration_ms": 2614,
+    "final": false,
+    "last_word_ms": null,
+    "full_at_ms": 0
+   },
+   {
+    "file": "v3_2",
+    "text": "…still the stone, hold your breath…",
+    "duration_ms": 4310,
+    "final": false,
+    "last_word_ms": null,
+    "full_at_ms": 2614
+   },
+   {
+    "file": "v3_3",
+    "text": "…and turn to bone!",
+    "duration_ms": 2977,
+    "final": true,
+    "last_word_ms": 1933,
+    "full_at_ms": 6924
+   }
+  ],
+  "4": [
+   {
+    "file": "v4_1",
+    "text": "Stiiill the riiiver…",
+    "duration_ms": 3348,
+    "final": false,
+    "last_word_ms": null,
+    "full_at_ms": 0
+   },
+   {
+    "file": "v4_2",
+    "text": "…stiiill the stooone…",
+    "duration_ms": 3195,
+    "final": false,
+    "last_word_ms": null,
+    "full_at_ms": 3348
+   },
+   {
+    "file": "v4_3",
+    "text": "…hooold your breeeath…",
+    "duration_ms": 2323,
+    "final": false,
+    "last_word_ms": null,
+    "full_at_ms": 6543
+   },
+   {
+    "file": "v4_4",
+    "text": "…and turn to bone!",
+    "duration_ms": 3801,
+    "final": true,
+    "last_word_ms": 2459,
+    "full_at_ms": 8882
+   }
+  ],
+  "5": [
+   {
+    "file": "v5_1",
+    "text": "Stiiiill… the…",
+    "duration_ms": 2619,
+    "final": false,
+    "last_word_ms": null,
+    "full_at_ms": 0
+   },
+   {
+    "file": "v5_2",
+    "text": "…riiiiver… stiiiill…",
+    "duration_ms": 3312,
+    "final": false,
+    "last_word_ms": null,
+    "full_at_ms": 3252
+   },
+   {
+    "file": "v5_3",
+    "text": "…the… stooooone…",
+    "duration_ms": 2071,
+    "final": false,
+    "last_word_ms": null,
+    "full_at_ms": 6565
+   },
+   {
+    "file": "v5_4",
+    "text": "…hoooold… your… breeeeath…",
+    "duration_ms": 2529,
+    "final": false,
+    "last_word_ms": null,
+    "full_at_ms": 8635
+   },
+   {
+    "file": "v5_5",
+    "text": "…and… turn… to… bone!",
+    "duration_ms": 3518,
+    "final": true,
+    "last_word_ms": 2247,
+    "full_at_ms": 11165
+   }
+  ]
+ },
+ "last_word_note": "last_word_ms = the onset of 'bone' in the final chunk, from the take's pause before it",
+ "slow": {
+  "1": {
+   "file": "v1_slow",
+   "text": "Still the river, still the stone, hold your breath and turn to bone!",
+   "duration_ms": 9455,
+   "final": true,
+   "last_word_ms": 8455
+  },
+  "count": 2
+ },
+ "full": {
+  "2": {
+   "file": "v2_full",
+   "duration_ms": 8000
+  },
+  "3": {
+   "file": "v3_full",
+   "duration_ms": 9901
+  },
+  "4": {
+   "file": "v4_full",
+   "duration_ms": 12683
+  },
+  "5": {
+   "file": "v5_full",
+   "duration_ms": 14682
+  }
+ }
+}

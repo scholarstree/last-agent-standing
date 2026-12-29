@@ -1,0 +1,8 @@
+# One game: baseline v3 with the revised waiting room (decisions 104), Haiku, seed 7741. One game at a time.
+question: With named speakers, a bare room and smaller groups, do players form real conversations, and does it carry into the game?
+status: screen
+baseline: config/baseline-v3.yaml
+seeds: [7741]
+arms:
+  lobby:
+    pre_lobby: {rounds: 5, width: 10, height: 8, notes_max_words: 120, say_range: 2, wording_file: content/pre-lobby-3.yaml}

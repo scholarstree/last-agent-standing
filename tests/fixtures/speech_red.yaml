@@ -1,0 +1,9 @@
+# Manual starts (use with start_min_gap 0): 017 (0,0), 023 (1,0), 041 (3,0), 058 (5,0). Everyone stands.
+# Turn 3 has speech (say is safe on red), so tests can check that an unwarned red's "stopped suddenly" line
+# comes first, before the speech.
+default: {think: "", action: {type: stand}, comm: {type: none}}
+turns:
+  3:
+    "017": {think: "", action: {type: stand}, comm: {type: say, text: "hello there"}}
+    "023": {think: "", action: {type: stand}, comm: {type: whisper, text: "psst", to: E}}
+    "041": {think: "", action: {type: stand}, comm: {type: say, text: "I hear you"}}

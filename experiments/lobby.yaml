@@ -1,0 +1,10 @@
+# A waiting room before the game (decisions 100): 10 rounds in a 10 x 8 room, moving and talking, no physical
+# actions; each player then writes notes (at most 120 words) that it carries into the game.
+question: Does a waiting room before the game change how players talk to and treat each other in it?
+status: screen
+baseline: config/baseline-v2.yaml
+seeds: [7741]
+arms:
+  no_lobby: {}
+  lobby:
+    pre_lobby: {rounds: 10, width: 10, height: 8, notes_max_words: 120}

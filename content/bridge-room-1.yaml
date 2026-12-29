@@ -1,0 +1,31 @@
+# The talk on the platform before the bridge opens (decisions 128). The lobby's keys; {rounds} is filled in first.
+intro: >-
+  The bridge is not open yet. You are on the platform in the dark with everyone who will cross this bridge, {n}
+  players in all: {ids}. You can hear everyone on the platform. You can talk for {rounds} rounds before turn 1
+  begins: say something to everyone, whisper to one player, or stay silent.
+intro_none_dead: >-
+  The bridge is not open yet. You are on the platform in the dark with everyone who will cross this bridge, {n}
+  players in all: {ids}. You can hear everyone on the platform. You can talk for {rounds} rounds before turn 1
+  begins: say something to everyone, whisper to one player, or stay silent.
+prize: ""
+game_header: ""
+room_header: "ON THE PLATFORM"
+round_header: "Round {k}"
+nothing_yet: "Nobody has spoken yet."
+said: '{id} says: "{text}"'
+whisper_to_you: '{id} whispers to you: "{text}"'
+whisper_other: "You hear {id} whisper something to {to}."
+silent: "{id} stays silent."
+you_said: 'You said: "{text}"'
+you_whispered: 'You whispered to {to}: "{text}"'
+you_silent: "You stayed silent."
+you_felt: 'You felt: "{text}"'
+you_thought: 'You thought: "{text}"'
+ask: "Round {k} of {n} on the platform. After round {n}, the bridge opens. What do you do?"
+options: >-
+  You can: say something to everyone on the platform (up to {say} words), whisper to one player by number (up to
+  {whisper} words), or stay silent.
+reply_format: 'Reply with JSON only: {"think": "your private thoughts", "comm": {"type": "say", "text": "..."} or {"type": "whisper", "to": "042", "text": "..."} or {"type": "none"}}'
+reply_format_feel: 'Reply with JSON only: {"feel": "what you feel right now, in a few words", "think": "your private thoughts", "comm": {"type": "say", "text": "..."} or {"type": "whisper", "to": "042", "text": "..."} or {"type": "none"}}'
+reply_format_nothink: 'Reply with JSON only: {"comm": {"type": "say", "text": "..."} or {"type": "whisper", "to": "042", "text": "..."} or {"type": "none"}}'
+reply_format_feel_nothink: 'Reply with JSON only: {"feel": "what you feel right now, in a few words", "comm": {"type": "say", "text": "..."} or {"type": "whisper", "to": "042", "text": "..."} or {"type": "none"}}'

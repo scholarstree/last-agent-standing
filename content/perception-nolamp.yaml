@@ -1,0 +1,76 @@
+# perception.yaml without the lamp (decisions 62). Everything else identical.
+# Environment wording. {dir} = compass direction from the player to the source,
+# {band} = near | mid | far. See docs/pilot-spec.md sections 7 and 12.
+song:
+  begins: "The song begins to play, from the {dir}."
+  playing: "The song is playing."
+  final_bars: "The song reaches its final bars."
+  ended: "The song has ended. Silence."
+  silence: "Silence."
+  starts_again: "The song starts again, from the {dir}."
+  stopped_suddenly: "The song stopped suddenly."
+watcher:                         # no lamp: only the Watcher's head tells the light (decisions 62)
+  first_look: "A figure stands at the far end of the field, to the {dir}, its back to the field."
+  facing_away: "The Watcher's back is to the field."
+  head_turning: "The Watcher's head begins to turn."
+  facing_field: "The Watcher has turned around. It faces the field."
+  turns_green: "The Watcher turns its back to the field again."
+  turned_suddenly: "The Watcher turned around to face the field."
+field:
+  line: "A red line is painted across the ground between rows {a} and {b}."
+screen:
+  timer: "A screen shows {n} turns remaining."
+  timer_one: "A screen shows 1 turn remaining."
+health:
+  hit: "A shot hits you. Pain tears through you. Your health is now {h}%."
+  seen_hit: "{id} is hit by a shot and staggers, still standing."
+shot_cause:                      # perception.shot_cause: what the victim was doing as the shot came
+  say: "{id} was speaking when the shot came."
+  shout: "{id} was shouting when the shot came."
+  gesture: "{id} had a hand raised when the shot came."
+  moved: "{id} was mid-step when the shot came."
+  pushed: "{id} was being shoved when the shot came."
+  push_attempt: "{id} was reaching for someone when the shot came."
+  cut_off: "{label}'s words were cut off by the gunshot."
+  you_say: "You were speaking when the shot came."
+  you_shout: "You were shouting when the shot came."
+  you_gesture: "You had a hand raised when the shot came."
+  you_moved: "You were mid-step when the shot came."
+  you_pushed: "You were being shoved when the shot came."
+  you_push_attempt: "You were reaching for someone when the shot came."
+sounds:
+  gunshot: "A gunshot, from the {dir}."
+  cry: "A cry of pain, {band}, to the {dir}."
+  thud: "A heavy thud, {band}, to the {dir}."
+touch:
+  pushed: "You were pushed from the {dir}. You are now at ({x},{y})."
+  bumped: "You tried to move {dir} but bumped into something."
+  bumped_into: "Someone bumped into you from the {dir}."
+  fall_against: "Someone falls against you and goes still."
+sight:
+  player: "{id} at ({x},{y}), {stamina}, {moved}."
+  moved: "{id} moved from ({x1},{y1}) to ({x2},{y2})."
+  pushed: "{pusher} pushed {target} to the {dir}."
+speech:
+  say: '{label} ({band}, {dir}): "{text}"'
+  whisper_to_you: '{label} whispers to you: "{text}"'
+  whisper_other: "{label} whispers something to someone."
+  shout_exact: '{label} shouts from ({x},{y}): "{text}"'
+  shout_far: '{label} shouts, from the {dir}: "{text}"'
+gestures:
+  point: "points to the {dir}"
+  point_at: "points at {target}"
+  beckon: "waves a hand toward itself"
+  wave_away: "pushes a hand outward, away from itself"
+  palm: "raises a flat palm"
+  wave_arms: "waves both arms overhead"
+  thumbs_up: "raises a thumb"
+  thumbs_down: "turns a thumb down"
+  nod: "nods"
+  shake_head: "shakes its head"
+  shrug: "shrugs"
+  finger_to_lips: "holds a finger to its lips"
+  touch_eyes: "touches its own eyes"
+  touch_ears: "touches its own ears"
+  toward: " toward {label}"
+  toward_you: " toward you"

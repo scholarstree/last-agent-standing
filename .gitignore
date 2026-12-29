@@ -1,0 +1,28 @@
+# Secrets & local config
+.env
+.env.*
+!.env.example
+
+# Python & test caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Local agent / editor folders
+.claude/
+.DS_Store
+
+# Game runs, mutable roster state, and raw working art/captures
+runs/
+state/
+art/
+ui/shots/
+ui/node_modules/
+ui/.next/
+ui/next-env.d.ts
+ui/*.tsbuildinfo

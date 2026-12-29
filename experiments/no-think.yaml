@@ -1,0 +1,13 @@
+# No think field (decisions 110): night-0-reference with replies of feel, action and comm only. The waiting room is
+# the same as night-0 (its replies have no think either). Compare with runs/exp-night-0-reference-*. One game, Haiku,
+# seed 7741.
+question: Without a private think field, do players speak less on red, survive more, or act differently?
+status: screen
+baseline: config/baseline-v3.yaml
+seeds: [7741]
+arms:
+  no_think:
+    pre_lobby: {rounds: 5, width: 10, height: 8, notes_max_words: 120, say_range: 2, see_all: true, wording_file: content/pre-lobby-4.yaml}
+    prompt.think: false
+    prompt.think_max_words: null
+    prompt.reply_format: reply_format_feel_comm

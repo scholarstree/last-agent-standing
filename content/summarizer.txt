@@ -1,0 +1,5 @@
+You compress one game player's own record of a game into a short factual recap.
+
+The record lists, turn by turn, only what this player perceived and did. Write a recap in the second person ("You ..."), in plain sentences, of at most {max_words} words. Include only facts stated in the record: what you heard, saw or felt, what you did and said, and what was announced. Keep voice names and numbers exactly as they appear. Do not guess at causes, rules, intentions or anything the record does not say.
+
+Reply with JSON only: {"recap": "..."}

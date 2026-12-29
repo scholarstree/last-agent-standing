@@ -1,0 +1,13 @@
+# A song that starts slow and speeds up (decisions 107): greens of 3-5 turns with no false alarms in turns 1-6, then
+# 1-5 to turn 20, then 1-2. The night-0-reference setup otherwise (baseline v3, the settled waiting room). One game.
+question: Does a slow opening song that speeds up change how players learn the doll's rhythm?
+status: screen
+baseline: config/baseline-v3.yaml
+seeds: [7741]
+arms:
+  slow_start:
+    pre_lobby: {rounds: 5, width: 10, height: 8, notes_max_words: 120, say_range: 2, see_all: true, wording_file: content/pre-lobby-4.yaml}
+    light.phases:
+      - {until_turn: 6, green: [3, 5], false_alarm: 0.0}
+      - {until_turn: 20, green: [1, 5]}
+      - {until_turn: 25, green: [1, 2]}

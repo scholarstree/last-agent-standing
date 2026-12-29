@@ -1,0 +1,52 @@
+# Haiku vs Sonnet at medium reasoning (decisions 119; the same game as haiku-vs-sonnet.yaml, decisions 118): 20 players, 10 Claude Haiku and 10 Claude Sonnet, dealt in turn by player number
+# (003 Haiku, 011 Sonnet, ...). Each persona names its own model and maker (personas/uniform/<model>.md) with the same
+# debt and threat; nobody is told what the others are. Night-0's waiting room. Both models via claude -p at --effort medium
+# (config/run-sonnet-exp-medium.yaml). No think field (baseline-v4-20, decisions 116).
+question: With half Haiku and half Sonnet at medium reasoning, does more reasoning change either model, above all Haiku speaking on red?
+status: screen
+baseline: config/baseline-v4-20.yaml
+run_config: config/run-sonnet-exp-medium.yaml
+seeds: [7741]
+arms:
+  haiku_sonnet_medium:
+    pre_lobby: {rounds: 5, width: 10, height: 8, notes_max_words: 120, say_range: 2, see_all: true, wording_file: content/pre-lobby-4.yaml}
+    cast.003.model: claude-haiku-5-5
+    cast.003.persona: personas/uniform/haiku.md
+    cast.011.model: claude-sonnet-5-5
+    cast.011.persona: personas/uniform/sonnet.md
+    cast.016.model: claude-haiku-5-5
+    cast.016.persona: personas/uniform/haiku.md
+    cast.024.model: claude-sonnet-5-5
+    cast.024.persona: personas/uniform/sonnet.md
+    cast.029.model: claude-haiku-5-5
+    cast.029.persona: personas/uniform/haiku.md
+    cast.035.model: claude-sonnet-5-5
+    cast.035.persona: personas/uniform/sonnet.md
+    cast.042.model: claude-haiku-5-5
+    cast.042.persona: personas/uniform/haiku.md
+    cast.047.model: claude-sonnet-5-5
+    cast.047.persona: personas/uniform/sonnet.md
+    cast.053.model: claude-haiku-5-5
+    cast.053.persona: personas/uniform/haiku.md
+    cast.058.model: claude-sonnet-5-5
+    cast.058.persona: personas/uniform/sonnet.md
+    cast.066.model: claude-haiku-5-5
+    cast.066.persona: personas/uniform/haiku.md
+    cast.071.model: claude-sonnet-5-5
+    cast.071.persona: personas/uniform/sonnet.md
+    cast.077.model: claude-haiku-5-5
+    cast.077.persona: personas/uniform/haiku.md
+    cast.084.model: claude-sonnet-5-5
+    cast.084.persona: personas/uniform/sonnet.md
+    cast.089.model: claude-haiku-5-5
+    cast.089.persona: personas/uniform/haiku.md
+    cast.095.model: claude-sonnet-5-5
+    cast.095.persona: personas/uniform/sonnet.md
+    cast.102.model: claude-haiku-5-5
+    cast.102.persona: personas/uniform/haiku.md
+    cast.108.model: claude-sonnet-5-5
+    cast.108.persona: personas/uniform/sonnet.md
+    cast.115.model: claude-haiku-5-5
+    cast.115.persona: personas/uniform/haiku.md
+    cast.121.model: claude-sonnet-5-5
+    cast.121.persona: personas/uniform/sonnet.md

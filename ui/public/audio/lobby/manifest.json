@@ -1,0 +1,44 @@
+{
+ "format": [
+  "ogg",
+  "mp3"
+ ],
+ "clips": {
+  "room_tone": {
+   "duration_ms": 20000,
+   "gain": 0.22
+  },
+  "step_tile_1": {
+   "duration_ms": 817,
+   "gain": 0.5
+  },
+  "step_tile_2": {
+   "duration_ms": 790,
+   "gain": 0.5
+  },
+  "step_tile_3": {
+   "duration_ms": 768,
+   "gain": 0.5
+  },
+  "step_tile_4": {
+   "duration_ms": 722,
+   "gain": 0.5
+  },
+  "blip": {
+   "duration_ms": 479,
+   "gain": 0.07
+  },
+  "blip_soft": {
+   "duration_ms": 435,
+   "gain": 0.05
+  },
+  "blip_shout": {
+   "duration_ms": 440,
+   "gain": 0.07
+  },
+  "pa_chime": {
+   "duration_ms": 4547,
+   "gain": 0.6
+  }
+ }
+}

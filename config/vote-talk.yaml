@@ -1,0 +1,16 @@
+# The vote after the game, with a room first (decisions 121, 122): the survivors talk for 5 rounds, then vote.
+# Used by `las vote <game dir>` on a finished game, or as the `vote:` block of an episode config.
+kind: continue
+context: own_summary        # own_summary: each voter first writes its own summary of the game | history: its full game history
+summary_max_words: 150
+reason_max_words: 60
+stop_needs: majority        # majority: more than half of the survivors | unanimous: every survivor
+stop_payout: share          # share: the current prize split equally among the survivors | nothing
+ballot: secret              # secret: only the totals are told | open: everyone is told how each voted
+wording_file: content/vote-1.yaml
+min_players: 1
+talk:                       # the room before the vote: everyone hears every say and sees who whispers to whom
+  rounds: 5
+  say_max_words: 40
+  whisper_max_words: 20
+  wording_file: content/vote-room-1.yaml

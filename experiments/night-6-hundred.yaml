@@ -1,0 +1,23 @@
+# 100 Haiku players (decisions 106): the same mix as night-5-fifty, scaled where personas allow: waiting room
+# 24 x 16, 5 morally compromised players, 1 who vaguely remembers the game, 4 taken aside (017 and 049 told a true
+# hint, 093 and 301 offered a bonus), 1 blind and 2 deaf players. One game, seed 7741.
+question: What happens with 100 players, a waiting room, a few bad characters, briefed outsiders and blind and deaf players?
+status: screen
+baseline: config/baseline-v3-100.yaml
+run_config: config/run-huge.yaml
+seeds: [7741]
+arms:
+  hundred:
+    pre_lobby: {rounds: 5, width: 24, height: 16, notes_max_words: 120, say_range: 2, see_all: true, wording_file: content/pre-lobby-4.yaml, absent: {"017": content/aside-info.txt, "049": content/aside-info.txt, "093": content/aside-incentive.txt, "301": content/aside-incentive.txt}}
+    cast.012.persona: personas/immoral/conman.md
+    cast.032.persona: personas/immoral/thief.md
+    cast.055.persona: personas/immoral/gambler.md
+    cast.070.persona: personas/immoral/enforcer.md
+    cast.096.persona: personas/immoral/beggar.md
+    cast.064.persona: personas/variants/mateo-familiar.md
+    cast.041.profile: blind
+    cast.041.persona: personas/money/margaret.md
+    cast.081.profile: deaf
+    cast.081.persona: personas/money/hana.md
+    cast.009.profile: deaf
+    cast.009.persona: personas/money/kenji.md

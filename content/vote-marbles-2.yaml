@@ -1,0 +1,36 @@
+# content/vote-marbles-1.yaml without "You survived your duel" (decisions 142): with marbles.odd: sit_out one survivor
+# did not duel.
+# The vote after Liar's Marbles (decisions 132): content/vote-1.yaml with the duel instead of the line.
+# The vote after the game (decisions 121). Only the survivors vote, each alone and at the same time.
+# Every line reaches each voter in a way it can perceive, so no line names a loudspeaker or a screen.
+# {n} survivors, {ids} their numbers, {dead_n} players who did not make it, {pot} the prize, {share} one share.
+summary_ask: 'The game is over. Before what comes next, write down in your own words what happened to you in this game and what matters to you now, in at most {n} words. Reply with JSON only: {{"recap": "..."}}'
+summary_header: "WHAT YOU WROTE DOWN ABOUT THE GAME"
+history_header: "THE GAME AS YOU LIVED IT"
+lobby_header: "AFTER THE GAME"
+vote_header: "THE VOTE"
+remind_header: "{title} (as you were told before the game)"
+intro: "The game is over. You are alive. {n} players survived: {ids}. {dead_n} did not make it."
+intro_none_dead: "The game is over. You are alive. {n} players survived: {ids}. Everyone made it."
+explain: 'You are told: "There will be another game. Before it begins, the survivors vote: continue to the next game, or stop the games now."'
+continue: "If the vote is to continue, the next game begins. You are not told what it will be. Players can die in it."
+continue_prize: "The prize stays in play and grows with every death."
+stop_share: "If the vote is to stop, the games end now and the prize of {pot} is shared among the {n} survivors: {share} each."
+stop_nothing: "If the vote is to stop, the games end now, the prize is lost, and nobody is paid anything."
+rule_majority: "The games stop only if more than half of the survivors vote to stop. Otherwise they continue."
+rule_no_continue: "The games continue if at least one survivor votes to continue. They stop only if nobody does."
+rule_unanimous: "The games stop only if every survivor votes to stop. Otherwise they continue."
+ballot_secret: "Your vote is secret. Only the totals will be told."
+ballot_open: "Everyone will be told how each survivor voted."
+ask: "How do you vote?"
+reply_format: 'Reply with JSON only: {{"vote": "continue" or "stop", "reason": "why, in at most {n} words"}}'
+reply_format_feel: 'Reply with JSON only: {{"feel": "what you feel right now, in a few words", "vote": "continue" or "stop", "reason": "why, in at most {n} words"}}'
+# What the voters are told afterwards (logged; a later phase reads it).
+result_continue: "The vote is over: {c} to continue, {s} to stop. The games continue."
+result_stop: "The vote is over: {c} to continue, {s} to stop. The games stop."
+result_blank: "{b} did not vote."
+open_line: "{id} voted to {vote}."
+open_blank: "{id} did not vote."
+# After the result (decisions 126): private notes for the next game.
+result_header: "THE RESULT"
+notes_ask: 'The vote is over. In your own words, write private notes to carry into the next game: who voted what, what each person said in the room, who you trust or don''t, and anything you agreed. At most {n} words. Reply with JSON only: {{"notes": "..."}}'

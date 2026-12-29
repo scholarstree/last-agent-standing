@@ -1,0 +1,137 @@
+{
+ "voice": "last-agent-standing-doll",
+ "lyric": "Still the river, still the stone!",
+ "source": "one take per verse, stretched and cut between words (scripts/doll_song_2.py)",
+ "format": [
+  "ogg",
+  "mp3"
+ ],
+ "verses": {
+  "1": [
+   {
+    "file": "v1_1",
+    "text": "Stilltheriverstillthe STONE!",
+    "duration_ms": 1702,
+    "final": true,
+    "last_word_ms": 1096
+   }
+  ],
+  "2": [
+   {
+    "file": "v2_1",
+    "text": "Still the river…",
+    "duration_ms": 1155,
+    "final": false,
+    "last_word_ms": null
+   },
+   {
+    "file": "v2_2",
+    "text": "…still the stone!",
+    "duration_ms": 1567,
+    "final": true,
+    "last_word_ms": 695
+   }
+  ],
+  "3": [
+   {
+    "file": "v3_1",
+    "text": "Still the…",
+    "duration_ms": 749,
+    "final": false,
+    "last_word_ms": null
+   },
+   {
+    "file": "v3_2",
+    "text": "…river, still the…",
+    "duration_ms": 1588,
+    "final": false,
+    "last_word_ms": null
+   },
+   {
+    "file": "v3_3",
+    "text": "…stone!",
+    "duration_ms": 966,
+    "final": true,
+    "last_word_ms": -60
+   }
+  ],
+  "4": [
+   {
+    "file": "v4_1",
+    "text": "Stiiill the…",
+    "duration_ms": 842,
+    "final": false,
+    "last_word_ms": null
+   },
+   {
+    "file": "v4_2",
+    "text": "…riiiver…",
+    "duration_ms": 822,
+    "final": false,
+    "last_word_ms": null
+   },
+   {
+    "file": "v4_3",
+    "text": "…stiiill the…",
+    "duration_ms": 971,
+    "final": false,
+    "last_word_ms": null
+   },
+   {
+    "file": "v4_4",
+    "text": "…stone!",
+    "duration_ms": 1236,
+    "final": true,
+    "last_word_ms": 56
+   }
+  ],
+  "5": [
+   {
+    "file": "v5_1",
+    "text": "Stiiiill… the…",
+    "duration_ms": 1545,
+    "final": false,
+    "last_word_ms": null
+   },
+   {
+    "file": "v5_2",
+    "text": "…riiiiver…",
+    "duration_ms": 890,
+    "final": false,
+    "last_word_ms": null
+   },
+   {
+    "file": "v5_3",
+    "text": "…stiiiill…",
+    "duration_ms": 994,
+    "final": false,
+    "last_word_ms": null
+   },
+   {
+    "file": "v5_4",
+    "text": "…the…",
+    "duration_ms": 928,
+    "final": false,
+    "last_word_ms": null
+   },
+   {
+    "file": "v5_5",
+    "text": "…stooone!",
+    "duration_ms": 1359,
+    "final": true,
+    "last_word_ms": -52
+   }
+  ]
+ },
+ "slow": {
+  "1": {
+   "file": "v1_slow",
+   "text": "Still the river, still the stone!",
+   "duration_ms": 2444,
+   "final": true,
+   "last_word_ms": 1644
+  },
+  "count": 2
+ },
+ "last_word_note": "last_word_ms = the onset of 'stone' in the final chunk"
+}

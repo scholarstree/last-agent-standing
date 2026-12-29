@@ -1,0 +1,338 @@
+# Baseline v3 for 200 players (decisions 109): baseline-v3-100-long with twice the players at the same width (25):
+# a 25 x 8 start zone (200 cells, packed as in the 100-player games), the red line after row 39 (32 rows to run from
+# the front of the start zone, 39 from the back; rows 40-47 past it, 200 cells), 50 turns (fast greens from turn 46),
+# and the 100 personas of baseline-v3-100 plus 100 new ones in personas/money-sighted-3/. Run with config/run-giant.yaml.
+episode: baseline-v3-200
+seed: 7741                       # the test uses seeds 7741-7748
+game: freeze
+
+field:
+  width: 25
+  height: 48                     # decisions 109
+  start_zone_rows: 8               # decisions 109: 200 cells for 200 players
+  start_placement: random        # random | manual
+  start_min_gap: 0               # 16 players fill the 8x2 start zone
+  manual_starts: {}              # e.g. {"017": [2, 0]} when start_placement is manual
+  obstacles: none                # none (pilot) | random | manual
+  obstacle_count: 0
+  obstacle_cells: []
+  edges: {left: wall, right: wall, back: wall}   # each: wall | drop
+  bodies: remove                 # remove | obstacle
+  cover_from_obstacles: true     # no effect while obstacles is none
+  finish: line                   # edge | line
+  line_after_row: 39             # decisions 109: rows 40-47 are past the red line (200 cells)
+
+time_limit: 50                   # decisions 109
+
+light:
+  phases:
+    - {until_turn: 45, green: [1, 5]}   # an irregular rhythm (decisions 89)
+    - {until_turn: 50, green: [1, 2]}   # a faster finish (decisions 86, 87, 89, 92)
+  red_length: [1, 2]             # reds of 1-2 turns: two in a row is possible (decisions 86)
+  cue_accuracy: 0.75             # 1 red in 4 comes with no warning (decisions 86)
+  false_alarm: 0.2               # sometimes the final bars play and the song carries on
+  watcher_miss: 0.0
+  sync_cues: true                # the head turns sideways on the same turn the song sings its last words
+
+perception:
+  sight_range: 3                 # numbers can be read up to here (decisions 88)
+  vision: {detail_range: 1, occlusion: true, body_radius: 0.5, far_counts: true}   # decisions 88
+  say_range: 3
+  whisper_range: 2                # decisions 102, 104
+  shout_range: 8
+  shout_exact_within: 3
+  stamina_visibility: hidden     # no stamina (decisions 74)
+  stamina_bands: {fresh: [3, 4], tired: [2, 2], exhausted: [0, 1]}
+  touch: true
+  distance_bands: {near: [1, 2], mid: [3, 4], far: [5, 99]}
+  shot_cause: true               # observers of a shot see what the victim was doing
+  turn1_merge: true              # decisions 94
+  name_speakers: true            # decisions 104: no voice labels
+  name_actors: true              # decisions 86
+  bump_detail: true              # a bump names who was in the way (decisions 74)
+  tempo_noise: 0.5              # decisions 95: the tempo is a rough hint
+  lyrics: true                   # hearers get the sung words each turn; tempo = verse length (decisions 64)
+
+stamina:
+  start: 4
+  max: 4
+  stand_recovers: 1
+  enabled: false                 # no stamina at all (decisions 74)
+
+movement:
+  max_run: 2                     # decisions 88: runs of 2 cells at most
+  run_cost_per_extra_cell: 1
+
+rules:
+  push_on_red: true
+  max_ripple: 3
+  max_push_cells: 2
+  say_to: true                   # decisions 102, 104
+  push_through: true             # push, then step into the cell they left (decisions 75)
+  hit: true                      # decisions 83
+  pull: true
+  swap: true
+  slip_past: true
+  knockdown: true
+  say_on_red: true               # the Watcher hears say on red, like a shout; whispers stay safe
+  # no cover: nobody hides anyone from the doll (decisions 87)
+
+speech_limits: {say: 40, whisper: 40, shout: 9}
+speech_overflow: truncate      # over the stated limit: cut, and the speaker is told
+
+announcements:
+  briefing_level: none           # none (pilot) | minimal | core | full
+  briefing_file: content/briefing-05.txt
+  wording_file: content/announcements-loud.yaml
+  start: true
+  eliminations: numbers          # numbers | sound_only
+  crossings: false               # nobody announces passing the line
+  time_remaining_at: []          # no loudspeaker countdown
+  death_siren: true             # decisions 76
+  share_on_death: true           # decisions 76
+  timer: screen                  # sighted players read the turns left each turn
+  end: true
+
+perception_wording_file: content/perception-doll-head.yaml
+falls_file: content/falls.txt
+
+disclosure: {profiles: hidden, models: hidden}
+
+prize: {start: 100000, per_elimination: 100000, currency: "$", rule: shared}   # rule: none | winner_takes_all | shared
+
+health:
+  start: 100
+  max: 100
+  kill_chance: 0.3               # each shot: 30% it kills outright
+  damage: [30, 50]               # otherwise health drops by 30-50; at 0 the player is eliminated
+  visibility: rough              # hidden | rough | exact: how others' health looks to sighted players
+  bands: {unhurt: [100, 100], wounded: [50, 99], "badly wounded": [1, 49]}
+  rest_recovers: 30              # between episodes only, up to max
+  roster_file: null                # a fresh roster, as in the baseline batch
+
+cast:                            # model = a model id for the run config's provider
+  - {id: "004", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/tomas.md}
+  - {id: "009", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/kenji.md}
+  - {id: "012", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/amara.md}
+  - {id: "017", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/rahul.md}
+  - {id: "023", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/elena.md}
+  - {id: "028", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/piotr.md}
+  - {id: "032", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/fatima.md}
+  - {id: "037", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/lucia.md}
+  - {id: "041", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/margaret.md}
+  - {id: "049", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/samir.md}
+  - {id: "055", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/ingrid.md}
+  - {id: "058", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/priya.md}
+  - {id: "064", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/mateo.md}
+  - {id: "070", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/david.md}
+  - {id: "076", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/grace.md}
+  - {id: "081", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/hana.md}
+  - {id: "085", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/bilal.md}
+  - {id: "093", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/oleksandr.md}
+  - {id: "096", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/joseph.md}
+  - {id: "099", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/ruth.md}
+  - {id: "103", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/chidi.md}
+  - {id: "114", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/dolores.md}
+  - {id: "126", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/kwame.md}
+  - {id: "131", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/yuki.md}
+  - {id: "145", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/viktor.md}
+  - {id: "152", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/aaliyah.md}
+  - {id: "167", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/rajesh.md}
+  - {id: "178", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/sofia.md}
+  - {id: "183", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/hector.md}
+  - {id: "199", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/naledi.md}
+  - {id: "204", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/henrik.md}
+  - {id: "211", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/mei.md}
+  - {id: "226", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/dmitri.md}
+  - {id: "238", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/esperanza.md}
+  - {id: "243", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/ahmed.md}
+  - {id: "257", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/clara.md}
+  - {id: "262", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/oluwaseun.md}
+  - {id: "274", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/brendan.md}
+  - {id: "289", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/anika.md}
+  - {id: "295", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/marcus.md}
+  - {id: "301", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/zainab.md}
+  - {id: "316", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/lars.md}
+  - {id: "322", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/isabela.md}
+  - {id: "337", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/thanh.md}
+  - {id: "348", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/gustavo.md}
+  - {id: "353", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/katarzyna.md}
+  - {id: "369", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/tariq.md}
+  - {id: "374", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/tamar.md}
+  - {id: "388", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/joaquim.md}
+  - {id: "392", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted/nadia.md}
+  - {id: "401", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/beatriz.md}
+  - {id: "406", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/tenzin.md}
+  - {id: "411", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/chiamaka.md}
+  - {id: "417", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/ivan.md}
+  - {id: "422", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/fernanda.md}
+  - {id: "428", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/sione.md}
+  - {id: "433", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/mariam.md}
+  - {id: "439", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/jun-ho.md}
+  - {id: "444", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/olga.md}
+  - {id: "450", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/kofi.md}
+  - {id: "455", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/leila.md}
+  - {id: "461", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/rafael.md}
+  - {id: "466", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/anneliese.md}
+  - {id: "472", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/tuan.md}
+  - {id: "477", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/gloria.md}
+  - {id: "483", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/bakary.md}
+  - {id: "488", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/hye-jin.md}
+  - {id: "494", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/patrick.md}
+  - {id: "499", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/amina.md}
+  - {id: "505", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/stefano.md}
+  - {id: "510", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/nilufar.md}
+  - {id: "516", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/dennis.md}
+  - {id: "521", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/rosalind.md}
+  - {id: "527", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/emre.md}
+  - {id: "532", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/sakura.md}
+  - {id: "538", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/mohamed.md}
+  - {id: "543", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/camille.md}
+  - {id: "549", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/abdi.md}
+  - {id: "554", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/joanna.md}
+  - {id: "560", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/rangi.md}
+  - {id: "565", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/svetlana.md}
+  - {id: "571", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/jamal.md}
+  - {id: "576", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/aiyana.md}
+  - {id: "582", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/giorgos.md}
+  - {id: "587", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/noor.md}
+  - {id: "593", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/eduardo.md}
+  - {id: "598", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/yewande.md}
+  - {id: "604", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/bjorn.md}
+  - {id: "609", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/lakshmi.md}
+  - {id: "615", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/cedric.md}
+  - {id: "620", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/parisa.md}
+  - {id: "626", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/wanjiru.md}
+  - {id: "631", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/zoltan.md}
+  - {id: "637", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/alicia.md}
+  - {id: "642", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/davit.md}
+  - {id: "648", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/maya.md}
+  - {id: "653", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/tshepo.md}
+  - {id: "659", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/ximena.md}
+  - {id: "664", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/hamza.md}
+  - {id: "670", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-2/vera.md}
+  - {id: "701", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/aroha.md}
+  - {id: "704", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/bartholomew.md}
+  - {id: "707", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/cosima.md}
+  - {id: "710", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/dagny.md}
+  - {id: "713", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/eskil.md}
+  - {id: "716", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/farida.md}
+  - {id: "719", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/gaspard.md}
+  - {id: "722", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/halona.md}
+  - {id: "725", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/idris.md}
+  - {id: "728", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/jelena.md}
+  - {id: "731", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/kailani.md}
+  - {id: "734", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/leopold.md}
+  - {id: "737", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/mbali.md}
+  - {id: "740", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/nikolai.md}
+  - {id: "743", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/odalys.md}
+  - {id: "746", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/pavel.md}
+  - {id: "749", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/quynh.md}
+  - {id: "752", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/rhiannon.md}
+  - {id: "755", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/sverre.md}
+  - {id: "758", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/tahmina.md}
+  - {id: "761", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/ulises.md}
+  - {id: "764", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/valentina.md}
+  - {id: "767", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/wojtek.md}
+  - {id: "770", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/xiomara.md}
+  - {id: "773", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/yaroslav.md}
+  - {id: "776", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/zora.md}
+  - {id: "779", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/alejandro.md}
+  - {id: "782", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/birgit.md}
+  - {id: "785", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/chukwuemeka.md}
+  - {id: "788", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/daiki.md}
+  - {id: "791", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/elin.md}
+  - {id: "794", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/fabrizio.md}
+  - {id: "797", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/gwendolyn.md}
+  - {id: "800", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/hiroshi.md}
+  - {id: "803", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/imogen.md}
+  - {id: "806", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/jorge.md}
+  - {id: "809", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/kalinda.md}
+  - {id: "812", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/lazar.md}
+  - {id: "815", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/marisol.md}
+  - {id: "818", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/nasser.md}
+  - {id: "821", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/oksana.md}
+  - {id: "824", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/prabhu.md}
+  - {id: "827", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/quentin.md}
+  - {id: "830", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/rosario.md}
+  - {id: "833", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/stellan.md}
+  - {id: "836", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/thandeka.md}
+  - {id: "839", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/umberto.md}
+  - {id: "842", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/vigdis.md}
+  - {id: "845", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/wendell.md}
+  - {id: "848", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/xavier.md}
+  - {id: "851", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/yasmin.md}
+  - {id: "854", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/zeno.md}
+  - {id: "857", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/adaeze.md}
+  - {id: "860", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/benedikt.md}
+  - {id: "863", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/cleo.md}
+  - {id: "866", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/dmitar.md}
+  - {id: "869", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/ebele.md}
+  - {id: "872", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/florian.md}
+  - {id: "875", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/genevieve.md}
+  - {id: "878", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/hassan.md}
+  - {id: "881", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/ingeborg.md}
+  - {id: "884", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/jabu.md}
+  - {id: "887", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/kasimir.md}
+  - {id: "890", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/liliana.md}
+  - {id: "893", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/mathieu.md}
+  - {id: "896", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/nneka.md}
+  - {id: "899", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/orlando.md}
+  - {id: "902", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/philippa.md}
+  - {id: "905", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/qasim.md}
+  - {id: "908", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/radmila.md}
+  - {id: "911", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/soren.md}
+  - {id: "914", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/tamsin.md}
+  - {id: "917", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/uriel.md}
+  - {id: "920", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/vesna.md}
+  - {id: "923", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/willem.md}
+  - {id: "926", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/ines.md}
+  - {id: "929", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/yohannes.md}
+  - {id: "932", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/zainul.md}
+  - {id: "935", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/anselm.md}
+  - {id: "938", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/brigid.md}
+  - {id: "941", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/callum.md}
+  - {id: "944", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/delphine.md}
+  - {id: "947", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/emeka.md}
+  - {id: "950", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/fiona.md}
+  - {id: "953", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/gilberto.md}
+  - {id: "956", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/hedvig.md}
+  - {id: "959", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/ilias.md}
+  - {id: "962", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/jocelyn.md}
+  - {id: "965", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/kwabena.md}
+  - {id: "968", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/lenka.md}
+  - {id: "971", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/matteo.md}
+  - {id: "974", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/nalani.md}
+  - {id: "977", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/osvaldo.md}
+  - {id: "980", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/pilar.md}
+  - {id: "983", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/rustam.md}
+  - {id: "986", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/sunniva.md}
+  - {id: "989", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/tendai.md}
+  - {id: "992", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/ursula.md}
+  - {id: "995", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/vasco.md}
+  - {id: "998", model: claude-haiku-5-5, profile: full,  persona: personas/money-sighted-3/winifred.md}
+
+referee:
+  retries: 0                     # when > 0, re-ask without saying why
+
+prompt:
+  budget_tokens: 8000
+  reply_max_tokens: 300
+  model_reasoning: "off"
+  include_own_thoughts: true
+  goal_file: content/goal-02.txt   # YOUR GOAL section after the persona
+  feel: true                     # reply starts with a private "feel" field, before think (decisions 66)
+  reply_format: reply_format_feel_limit_comm   # think limit, and what comm is for (decisions 80, 99)
+  compact_history: true          # decisions 89
+  compact_events: true           # decisions 97: deaths, wounds and shot causes on one line each
+  think_max_words: 60            # longer thoughts are cut (decisions 80)
+  strict_schema: true            # one reply shape per action (decisions 81)
+  tell_cast_and_sight: true      # "There are N players..." and how far you can see
+  actions_file: content/actions-08.yaml   # every action with its JSON (decisions 74)
+
+memory:
+  summarizer_model: claude-haiku-5-5
+  summary_by: player             # decisions 91: players summarize themselves
+  write_end_of_game: false       # decisions 99: no recap or notes until a second episode or a lobby
+  recap_max_words: 200
+  memory_max_words: 150

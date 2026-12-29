@@ -1,0 +1,17 @@
+# The standard vote after a game (decisions 126): survivors write their own summary, talk for 5 rounds, vote
+# continue or stop, are told who voted what, then write notes that carry into the next game.
+kind: continue
+context: own_summary        # each voter first writes its own summary of the game
+summary_max_words: 150
+reason_max_words: 60
+stop_needs: no_continue     # the games continue if at least one survivor votes continue
+stop_payout: nothing        # stopping pays nobody (decisions 123): the only setting where the rooms split
+ballot: open                # voters are told beforehand that everyone will learn how each voted
+wording_file: content/vote-1.yaml
+min_players: 1
+notes_max_words: 150        # notes for the next game, written after hearing the result
+talk:                       # 5 rounds: by rounds 4-5 most lines repeat earlier ones (decisions 126)
+  rounds: 5
+  say_max_words: 40
+  whisper_max_words: 20
+  wording_file: content/vote-room-1.yaml
